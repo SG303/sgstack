@@ -38,9 +38,10 @@ Repo rules win on project specifics, never on the Git and security rules below.
   behavior tests rather than exhaustive mock tests. Check plausibility against real data
   (read-only or on a temporary copy, never committed) when available, and check reverse-proxy
   HTTPS headers (`X-Forwarded-Proto`) for web apps.
-- For UI work start a test instance bound to `0.0.0.0`, verify and share LAN and Tailscale
-  URLs (plus test login credentials if auth is enabled), and stop temporary servers by PID
-  or container name (never `pkill -f`).
+- For UI work start a test instance bound to `0.0.0.0` as a harness-tracked background task
+  (not `&`/`nohup` in a one-off shell), keep it running until I finish testing, re-verify
+  and share LAN and Tailscale URLs at handover (plus test login credentials if auth is
+  enabled), and stop temporary servers by task ID, PID or container name (never `pkill -f`).
 - Report honestly: what you ran, what passed, what you could not verify.
 - User-visible changes get a line under `## [Unreleased]` in CHANGELOG.md (Keep a Changelog).
   Versions follow SemVer and change only through the repo's release process, never by hand.

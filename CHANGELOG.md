@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The global rule for UI test instances now asks agents to run them as harness-tracked background tasks instead of `&`/`nohup` in a one-off shell, keep them running until the owner finishes testing, and re-verify the URLs at handover, so test servers are no longer gone when the owner opens them.
+
 ### Added
 
 - New `retro` skill runs a fast, strictly read-only post-session retrospective (even under `yolo`) for the current thread or a referenced thread: identifies 1-3 root causes with evidence across project context, skills/rules, agent execution and workflow entry, cross-checks existing docs/rules read-only, enforces an anti-bloat gate (0-2 small proposals, locality order from repo to skill to global, explicit "No rule change needed" option), and delivers a compact stateless chat report with English snippets, secret redaction and generic public-safe wording.
