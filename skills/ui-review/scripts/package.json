@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Measurement, jury and report tooling for the ui-review skill",
   "dependencies": {
-    "@axe-core/playwright": "^4.10.0",
+    "@axe-core/playwright": "^4.14.1",
     "pixelmatch": "^8.0.0",
     "playwright": "^1.65.1",
     "pngjs": "^7.0.0"
