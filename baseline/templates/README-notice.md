@@ -5,8 +5,27 @@ below; do not reword them.
 
 ## 1. Notice box
 
-Directly after the title and the one- or two-sentence description, before
-the first `##` section. Pick one variant.
+At the end of the README header, directly before the first `##` section (the
+table of contents). The header order is:
+
+1. Logo, centred, 160 px wide. If it only works on a light or dark
+   background, use `<picture>` with both variants.
+2. Title, centred.
+3. One-sentence tagline, centred and bold.
+4. Screenshot with demo data only (leave it out if the project has no
+   visual output).
+5. Notice box.
+
+```markdown
+<p align="center"><img src="assets/icon.svg" alt="project logo" width="160"></p>
+<h1 align="center">project</h1>
+<p align="center"><b>What it does in one sentence</b></p>
+
+![project screenshot (demo data)](assets/screenshot.png)
+```
+
+Then comes `## Table of Contents` with a link to every `##` section. Pick one
+notice variant.
 
 Default (`NOTE`, blue):
 

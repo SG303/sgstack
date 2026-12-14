@@ -1,6 +1,22 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center"><img src="assets/icon.svg" alt="sgstack logo" width="160"></p>
+<h1 align="center">sgstack</h1>
+<p align="center"><b>Personal agent stack: skills, global rules and a repository baseline</b></p>
 
-# sgstack
+> [!NOTE]
+> Personal project, built with AI coding agents under my supervision. Review the code carefully before you use it.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Skills](#skills)
+- [Install](#install)
+- [Global rules and baseline](#global-rules-and-baseline)
+- [Reviews and handoffs](#reviews-and-handoffs)
+- [Permissions](#permissions)
+- [Status](#status)
+- [License](#license)
+
+## Overview
 
 Personal agent stack that works across harnesses (Claude Code, Codex, opencode, Antigravity):
 
@@ -9,9 +25,6 @@ Personal agent stack that works across harnesses (Claude Code, Codex, opencode, 
 - **Baseline**: the [shared standard](baseline/README.md) for all my repositories: tool canon, checklist and templates.
 
 Created in [T3 Code](https://t3.codes).
-
-> [!NOTE]
-> Personal project, built with AI coding agents under my supervision. Review the code carefully before you use it.
 
 ## Skills
 

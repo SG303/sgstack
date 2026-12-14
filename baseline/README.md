@@ -36,8 +36,8 @@ One PR per repo:
    `templates/.editorconfig` and the matching workflows from
    `templates/workflows/`.
 3. Add the AI notice from `templates/README-notice.md` to README.md: the
-   NOTE box (WARNING for experimental repos) after the description and the
-   `## Status` section at the end.
+   NOTE box (WARNING for experimental repos) at the end of the README header
+   and the `## Status` section at the end.
 4. After the merge, set the repository settings (done by me or with my OK,
    because agents must not change protections on their own):
    - Ruleset on the default branch: require a pull request (0 approvals),
