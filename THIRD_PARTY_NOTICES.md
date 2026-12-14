@@ -5,6 +5,8 @@
 The `sol-loop`, `takeover`, and `council` skills are adapted from
 https://github.com/t3dotgg/tstack at commit
 `1085050f3baed1ac724caa4a8166145fb2ac88af`.
+The `hodl` skill adapts the idea of tstack's `full-stop` skill (ship mode that
+stops before the merge) with its own text built on sgstack's `yolo` and `cpm`.
 
 The sgstack adaptations keep portable frontmatter, make takeover self-contained,
 bound council review rounds, and preserve sgstack's publishing and history rules.

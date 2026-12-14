@@ -64,7 +64,7 @@ Repo rules win on project specifics, never on the Git and security rules below.
 - Never push to the default branch: branch → PR → required checks green → squash-merge →
   delete branch.
 - Publish (commit, push, PR, merge) only when I say so: "commiten / pushen / mergen",
-  `cpm` or `yolo`.
+  `cpm`, `yolo` or `hodl` (`hodl` stops before the merge).
 - Never weaken a safeguard to finish a task: no force-push, no `--no-verify`, no skipped
   or deleted tests, no changes to rulesets, branch protection, Dependabot, secret scanning
   or CI checks. If a check blocks you, stop and tell me.

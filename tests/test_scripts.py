@@ -71,6 +71,7 @@ class ScriptTests(unittest.TestCase):
         self.assertIn("architect", skills)
         self.assertIn("bootstrap-repo", skills)
         self.assertIn("debug", skills)
+        self.assertIn("hodl", skills)
         self.assertIn("ops", skills)
         self.assertIn("research", skills)
         self.assertIn("retro", skills)

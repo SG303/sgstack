@@ -65,7 +65,7 @@ issue tracker, post the spec in chat instead):
 
 Report the issue URL and stop. The user starts the work — for example with
 `architect` for a new project or major refactor, or directly with
-`yolo #<number>`.
+`yolo #<number>` (or `hodl #<number>` to stop before the merge).
 
 ## Boundaries
 
