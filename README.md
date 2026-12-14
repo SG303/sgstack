@@ -35,8 +35,8 @@ Created in [T3 Code](https://t3.codes).
 | [`takeover`](skills/takeover/SKILL.md) | Ask to take over a PR, branch or agent thread: recover its goal, finish the remaining work and preserve contributor credit. |
 | [`spark`](skills/spark/SKILL.md) | Write "spark" or ask for new ideas when you have none (idea block, "what could I build next?") to get 10-15 surprising, read-only idea sparks grounded in your repos, issues, agent threads and a light outside look, each with a source hint; pick one to continue in `sparring`. |
 | [`sparring`](skills/sparring/SKILL.md) | Write "sparring" or ask to think through or challenge an existing idea for a constructive, read-only dialogue that develops rough ideas, stress-tests assumptions, pushes back with simpler alternatives without turning cynical or sycophantic, and optionally hands off to `grill`. |
-| [`grill`](skills/grill/SKILL.md) | Write "grill" with an idea to be interviewed in rounds of questions with recommended answers, then get a confirmed spec with acceptance criteria and verification steps as an issue. Plans only; build it with `yolo #<issue>`. |
-| [`architect`](skills/architect/SKILL.md) | Write "architect" (typically after `grill`) for a new project or a major refactor to design the technical software architecture in two stages grounded in `baseline/tools.md`: compare 2-3 options anchored on the simplest viable design in plain language, define hard-to-reverse guardrails and operational/security risks, and post the confirmed one-time decision as a comment on the existing `grill` issue (or in chat), ready for optional `council` review or `yolo #<issue>`. |
+| [`grill`](skills/grill/SKILL.md) | Write "grill" with an idea to be interviewed in rounds of questions with recommended answers, then get a confirmed spec with acceptance criteria and verification steps as an issue. Plans only; build it with `yolo #<issue>` or `hodl #<issue>`. |
+| [`architect`](skills/architect/SKILL.md) | Write "architect" (typically after `grill`) for a new project or a major refactor to design the technical software architecture in two stages grounded in `baseline/tools.md`: compare 2-3 options anchored on the simplest viable design in plain language, define hard-to-reverse guardrails and operational/security risks, and post the confirmed one-time decision as a comment on the existing `grill` issue (or in chat), ready for optional `council` review, `yolo #<issue>` or `hodl #<issue>`. |
 | [`review`](skills/review/SKILL.md) | Ask for a general review of a project, selected code, diff, PR or non-code artifact to get a read-only report covering bugs, security, best practices, requirements fit, concrete improvements and potential new features. |
 | [`retro`](skills/retro/SKILL.md) | Write "retro" (or "Nachlese") after a bumpy session or for a referenced thread to get a fast, strictly read-only retrospective (even under `yolo`): pinpoints real root causes across project context, skills/rules, agent execution and workflow entry, cross-checks existing rules and proposes 0-2 small, non-bloating, public-safe improvements in chat. |
 | [`ops`](skills/ops/SKILL.md) | Write "ops" or ask for a self-hosted operations task (updates, migrations, config/proxy/TLS changes, backups, cutovers, rollbacks or live troubleshooting) for a repo-first, plan-first workflow with backup/snapshot gates, GitOps awareness, live verification, cleanup retention and local infrastructure doc updates. |
@@ -45,6 +45,7 @@ Created in [T3 Code](https://t3.codes).
 | [`bootstrap-repo`](skills/bootstrap-repo/SKILL.md) | Write "bootstrap-repo" or ask to set up a new repo, retrofit an existing repo to the SG303 baseline, prepare a private repo for going public, or run a read-only baseline audit: reads `sgstack/baseline/` live, enforces plan-first and full-history secret/PII hard gates, merges existing docs safely, keeps changes local and outputs a tailored checklist for external forge settings. |
 | [`council`](skills/council/SKILL.md) | Write "council" for independent feedback from three models on different providers, with bounded review rounds and a synthesis of findings and disagreements. |
 | [`ui-review`](skills/ui-review/SKILL.md) | Review a web UI against WCAG 2.2, Core Web Vitals, Nielsen, ISO 9241-110, deceptive patterns and the detected design system, with independent Claude/Codex jurors filling in UEQ-S, SUS and VisAWI-S. Reviews are read-only; an explicit request to improve or fix the UI enables iterations and a before/after report. Needs Node 18+; run `skills/ui-review/scripts/setup.sh` once. |
+| [`hodl`](skills/hodl/SKILL.md) | Write "hodl" in a prompt for `yolo` without the merge: the agent implements, tests, commits, pushes, opens a PR and waits for green checks, then stops and leaves the merge to you. Adapted from tstack's `full-stop`. |
 | [`yolo`](skills/yolo/SKILL.md) | Write "yolo" in a prompt and the agent implements, tests, commits, pushes, opens a PR, squash-merges it and completes the repo's established release process without asking. |
 
 ## Install
@@ -108,8 +109,8 @@ Examples:
 - `Take over PR #42 and finish the remaining fixes.`
 
 The default budgets are three rounds for `sol-loop` and two for `council`.
-These skills do not grant permission to publish or merge changes. Add `cpm`
-or `yolo` when you want their respective shipping workflows. `takeover` is
+These skills do not grant permission to publish or merge changes. Add `cpm`,
+`yolo` or `hodl` when you want their respective shipping workflows. `takeover` is
 self-contained and does not require the other tstack skills.
 
 The three skills are adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack).

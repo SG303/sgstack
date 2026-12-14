@@ -99,7 +99,8 @@ helper layout, minor internal abstractions) open for implementation:
   check covering failure modes, operational traps, and maintenance costs, plus
   reversible choices deliberately left open.
 - **Next step**: optional `council` review for high-stakes or uncertain
-  designs, or direct implementation (for example `yolo #<number>`).
+  designs, or direct implementation (for example `yolo #<number>` or
+  `hodl #<number>`).
 
 Summarize the complete architecture decision in the user's language and ask for
 explicit confirmation. Apply requested changes and confirm again before
@@ -138,7 +139,7 @@ reference).
 - Report the comment URL (or chat summary) and stop. Offer optional next steps
   — sending the architecture to `council` for an independent multi-model check
   (never auto-launch `council`) or starting implementation with
-  `yolo #<number>`.
+  `yolo #<number>` or `hodl #<number>`.
 
 ## Behavior under yolo
 
