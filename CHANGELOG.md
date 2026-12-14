@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - The README template now defines a shared header (logo, title, tagline, screenshot, AI notice, table of contents); the AI notice moved below the screenshot.
+- The README template now asks for English screenshots, or a note below the screenshot naming the UI language.
 - The dev host section of `global/AGENTS.md` now lists Node.js 26 (current LTS) instead of Node.js 22.
 - The `workflow-lint.yml` template now pins `zizmorcore/zizmor-action` to v0.9.2, matching the repos, so new repos no longer copy an outdated pin.
 - Added a global reply-style rule to `global/AGENTS.md` asking for short, scannable, bottom-line-first replies (with full details on request via "Details" / "ausführlich") while always preserving results, risks/unverified parts, open decisions, links and next steps.
