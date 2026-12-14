@@ -13,7 +13,9 @@ table of contents). The header order is:
 2. Title, centred.
 3. One-sentence tagline, centred and bold.
 4. Screenshot with demo data only (leave it out if the project has no
-   visual output).
+   visual output). Use an English UI and English demo data. If the UI has no
+   English, keep it as it is and add a line below the screenshot:
+   `<p align="center"><sub>The user interface is in German.</sub></p>`
 5. Notice box.
 
 ```markdown
