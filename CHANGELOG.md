@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The `ci-node.yml` and `ci-python.yml` templates now pin `actions/setup-node` to v7.2.0 and `astral-sh/setup-uv` to v10.4.2, and `baseline/baseline.yml` and `baseline/tools.md` now also list `life-hub` and `netdeck` under the `web-app` / CodeQL scope.
 - The README template now defines a shared header (logo, title, tagline, screenshot, AI notice, table of contents); the AI notice moved below the screenshot.
 - The README template now asks for English screenshots, or a note below the screenshot naming the UI language.
 - The dev host section of `global/AGENTS.md` now lists Node.js 26 (current LTS) instead of Node.js 22.

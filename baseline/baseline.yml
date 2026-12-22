@@ -22,7 +22,7 @@ scopes:
   has-workflows: repos with files in .github/workflows
   has-ci: repos with code that can be built or tested
   has-releases: repos with tags or GitHub releases
-  web-app: services with a web UI or API (currently scio, batzen)
+  web-app: services with a web UI or API (currently scio, batzen, life-hub, netdeck)
 
 checks:
   # Agent instructions
