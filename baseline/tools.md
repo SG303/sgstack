@@ -17,7 +17,7 @@ Change this list through a PR to sgstack and bump the baseline version (see
 | Workflow lint | actionlint | Template: [`templates/workflows/workflow-lint.yml`](templates/workflows/workflow-lint.yml). |
 | Workflow security | zizmor | Same workflow as actionlint. |
 | Secret detection | GitHub secret scanning + push protection (public repos), gitleaks (local, private repos, history scans) | |
-| Code scanning | CodeQL | Only for web apps that run as a service (scio, batzen). Not for PHP, Nix, PowerShell or config repos. |
+| Code scanning | CodeQL | Only for web apps that run as a service (scio, batzen, life-hub, netdeck). Not for PHP, Nix, PowerShell or config repos. |
 | Versioning | Semantic Versioning, `vX.Y.Z` tags | Tags and GitHub releases come from CI or the repo's release script, never by hand. |
 | Changelog | Keep a Changelog (`CHANGELOG.md`), English | For repos with releases. |
 | License | MIT, unless I decide otherwise | Every public repo has a `LICENSE`. |
