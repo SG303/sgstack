@@ -33,7 +33,7 @@ Ask only if the target cannot be found or started. Everything else has a default
    - "all agents at least 1.5 UEQ" → `{"gates":{"ueqs":{"pragmaticMean":1.5,"hedonicMean":1.5,"minJuror":1.5}}}`
    - "max 3 iterations" → `{"maxIterations":3}`
    - "compact dashboard" / "marketing landing page" → `{"profile":{"kind":"app","density":"compact","notes":"..."}}` (`kind`: `app`, `marketing`, `content`; `density`: `compact`, `standard`, `spacious`).
-   - Juror models are pinned in `jury.models` (Claude `claude-opus-5-5`, Codex `gpt-6.1-sol`) with `jury.effort` `high`, so scores stay comparable across runs. "use Sonnet as Claude juror" → `{"jury":{"models":{"claude":"claude-sonnet-5-5"}}}`. Changing models makes scores incomparable with earlier runs; say so in the report.
+   - Juror models are pinned in `jury.models` (Claude `claude-opus-5-5`, Codex `gpt-6.3-astra`) with `jury.effort` `high`, so scores stay comparable across runs. "use Sonnet as Claude juror" → `{"jury":{"models":{"claude":"claude-sonnet-5-5"}}}`. Changing models makes scores incomparable with earlier runs; say so in the report.
    - "include OpenCode" → `{"jury":{"opencode":true}}`. OpenCode free models are advisory: they are shown but not counted, because in calibration they rated a broken page as good. To make them count, also set `"advisory":[]`.
    - "only accessibility" → `{"gates":{"ueqs":{"pragmaticMean":null,"hedonicMean":null,"minJuror":null},"sus":{"mean":null,"minJuror":null},"visawi":{"mean":null}}}`.
    Pass `--config $RUN/config.json` to every script call below.
