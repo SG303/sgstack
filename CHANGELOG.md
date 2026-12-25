@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `council` default Codex member changed from `gpt-6.1-sol` to `gpt-6.3-astra` in `skills/council/members.md`.
 - `ui-review` default Codex juror changed from `gpt-6.1-sol` to `gpt-6.3-astra`; Codex juror scores are not comparable with earlier runs.
 - The global rule for UI test instances now asks agents to run them as harness-tracked background tasks instead of `&`/`nohup` in a one-off shell, keep them running until the owner finishes testing, and re-verify the URLs at handover, so test servers are no longer gone when the owner opens them.
+- `bootstrap-repo` now distinguishes CLI/API-capable forge settings (executable in one pass after explicit user approval) from truly manual steps outside the forge, and asks for the intended release mechanism (e.g. GitHub Release / GHCR workflow vs. `CHANGELOG.md` only) in its plan-first gate.
 
 ### Added
 
