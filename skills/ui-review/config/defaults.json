@@ -107,7 +107,7 @@
     "maxImages": 12,
     "models": {
       "claude": "claude-opus-5-5",
-      "codex": "gpt-6.1-sol",
+      "codex": "gpt-6.3-astra",
       "opencode": "opencode/nemotron-3.5-super-vl-free"
     },
     "effort": {
