@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The `workflow-lint.yml` template now pins `zizmorcore/zizmor-action` to v0.9.2, matching the repos, so new repos no longer copy an outdated pin.
 - Added a global reply-style rule to `global/AGENTS.md` asking for short, scannable, bottom-line-first replies (with full details on request via "Details" / "ausführlich") while always preserving results, risks/unverified parts, open decisions, links and next steps.
 - `council` default Codex member changed from `gpt-6.2-sol` to `gpt-6.1-sol` in `skills/council/members.md`.
+- `council` default Codex member changed from `gpt-6.1-sol` to `gpt-6.3-astra` in `skills/council/members.md`.
 - The global rule for UI test instances now asks agents to run them as harness-tracked background tasks instead of `&`/`nohup` in a one-off shell, keep them running until the owner finishes testing, and re-verify the URLs at handover, so test servers are no longer gone when the owner opens them.
 
 ### Added
