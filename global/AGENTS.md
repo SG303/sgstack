@@ -69,6 +69,9 @@ Repo rules win on project specifics, never on the Git and security rules below.
   or deleted tests, no changes to rulesets, branch protection, Dependabot, secret scanning
   or CI checks. If a check blocks you, stop and tell me.
 - Deploying to my servers is my job unless I explicitly ask.
+- Standing permission for `bosun`, my coordinator agent: while `MANDATE.md` on the default branch
+  of its repo says `Mode: active`, the actions it lists under "Alone" count as my word to publish
+  and deploy, for bosun and the work it delegates. All other rules still apply to them.
 
 ## Security and privacy
 
