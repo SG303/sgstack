@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The global rules now contain a standing permission for the coordinator agent `bosun`: while its mandate is active, it may publish and deploy the routine work listed there without asking each time.
 - New `catch-up` skill brings you back into an old thread: a short, read-only summary of the goal, the current state, what changed since your last message (default branch, new or updated local and remote branches) and the next step. When the work is done, it offers to clean up and settle the thread (adapted from tstack's `catch-up`).
 - New `hodl` skill works like `yolo` but stops with an open PR and green checks instead of merging, so you merge yourself (adapted from tstack's `full-stop`).
 - New `retro` skill runs a fast, strictly read-only post-session retrospective (even under `yolo`) for the current thread or a referenced thread: identifies 1-3 root causes with evidence across project context, skills/rules, agent execution and workflow entry, cross-checks existing docs/rules read-only, enforces an anti-bloat gate (0-2 small proposals, locality order from repo to skill to global, explicit "No rule change needed" option), and delivers a compact stateless chat report with English snippets, secret redaction and generic public-safe wording.
