@@ -70,6 +70,7 @@ class ScriptTests(unittest.TestCase):
         skills = sorted(p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md"))
         self.assertIn("architect", skills)
         self.assertIn("bootstrap-repo", skills)
+        self.assertIn("catch-up", skills)
         self.assertIn("debug", skills)
         self.assertIn("hodl", skills)
         self.assertIn("ops", skills)

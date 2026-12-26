@@ -7,6 +7,9 @@ https://github.com/t3dotgg/tstack at commit
 `1085050f3baed1ac724caa4a8166145fb2ac88af`.
 The `hodl` skill adapts the idea of tstack's `full-stop` skill (ship mode that
 stops before the merge) with its own text built on sgstack's `yolo` and `cpm`.
+The `catch-up` skill adapts the idea and summary structure of tstack's
+`catch-up` skill at commit `b4260d887cf22bd26617cdf86847138577d46414`, without
+its automatic rebasing, force-pushing, closing and commenting.
 
 The sgstack adaptations keep portable frontmatter, make takeover self-contained,
 bound council review rounds, and preserve sgstack's publishing and history rules.
