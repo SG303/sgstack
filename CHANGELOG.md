@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `baseline/tools.md` now says that CI releases a new version when it is merged to `main`, and fixes the image tags to `<version>` and `<major.minor>` (no `v`, no `latest`). Obsidian plugins keep tags without `v`.
 - The `ci-node.yml` and `ci-python.yml` templates now pin `actions/setup-node` to v7.2.0 and `astral-sh/setup-uv` to v10.4.2, and `baseline/baseline.yml` and `baseline/tools.md` now also list `life-hub` and `netdeck` under the `web-app` / CodeQL scope.
 - The README template now defines a shared header (logo, title, tagline, screenshot, AI notice, table of contents); the AI notice moved below the screenshot.
 - The README template now asks for English screenshots, or a note below the screenshot naming the UI language.
@@ -22,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- New workflow templates `release-image.yml` and `release-files.yml` publish a release when a new version is merged to `main`: container images on GHCR or files attached to the GitHub release, with the notes from `CHANGELOG.md`.
 - The global rules now contain a standing permission for the coordinator agent `bosun`: while its mandate is active, it may publish and deploy the routine work listed there without asking each time.
 - New `catch-up` skill brings you back into an old thread: a short, read-only summary of the goal, the current state, what changed since your last message (default branch, new or updated local and remote branches) and the next step. When the work is done, it offers to clean up and settle the thread (adapted from tstack's `catch-up`).
 - New `hodl` skill works like `yolo` but stops with an open PR and green checks instead of merging, so you merge yourself (adapted from tstack's `full-stop`).

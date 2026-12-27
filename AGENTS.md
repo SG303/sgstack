@@ -35,7 +35,7 @@ everything in the repo; talk to me in German.
 ## Changing global rules and the baseline
 
 - `global/AGENTS.md` is loaded into every session of every agent: keep it short (well under 100 lines), concrete and in English.
-- Templates must pass `actionlint` and `zizmor` (`docker run --rm -v "$PWD":/repo:ro -w /repo rhysd/actionlint:<version> baseline/templates/workflows/*.yml`, `uvx zizmor baseline/templates`). Pin actions to a full commit SHA with a version comment.
+- Templates must pass `actionlint` and `zizmor` (`docker run --rm -v "$PWD":/repo:ro -w /repo rhysd/actionlint:<version> baseline/templates/workflows/*.yml`, `uvx zizmor baseline/templates/dependabot.yml baseline/templates/workflows/*.yml`). Pin actions to a full commit SHA with a version comment.
 - Bump the baseline version when a change needs action in other repos (see `baseline/README.md`).
 - Never loosen a rule, safeguard or skill boundary unless the task asks for
   exactly that, and name every loosened rule in the PR description. These files
