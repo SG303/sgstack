@@ -48,6 +48,21 @@ updates:
         update-types: [minor, patch]
     open-pull-requests-limit: 5
 
+  # Gradle (version catalog gradle/libs.versions.toml and the Gradle wrapper)
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "22:00"
+      timezone: Europe/Zurich
+    cooldown:
+      default-days: 7
+    groups:
+      gradle:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
+
   # Base images in the Dockerfile
   - package-ecosystem: docker
     directory: /

@@ -18,11 +18,12 @@ version: 2
 scopes:
   all: every non-archived repo owned by SG303
   public: public repos
-  has-deps: repos with a package manifest (package.json, pyproject.toml, requirements*.txt, flake.nix) or a Dockerfile
+  has-deps: repos with a package manifest (package.json, pyproject.toml, requirements*.txt, flake.nix, build.gradle, build.gradle.kts, gradle/libs.versions.toml) or a Dockerfile
   has-workflows: repos with files in .github/workflows
   has-ci: repos with code that can be built or tested
   has-releases: repos with tags or GitHub releases
-  web-app: services with a web UI or API (currently scio, batzen, life-hub, netdeck)
+  has-images: repos that publish container images
+  web-app: services with a web UI or API (currently scio, batzen, life-hub, netdeck, readframe, fitness-dash)
 
 checks:
   # Agent instructions
@@ -112,6 +113,21 @@ checks:
     applies: public
     check: an active ruleset on the default branch requires a pull request, blocks force pushes and deletion, requires the CI checks (if has-ci) and has an empty bypass list.
     how: "`gh api repos/SG303/<repo>/rulesets` and `gh api repos/SG303/<repo>/rules/branches/<default>`"
+  - id: required-image-smoke-test
+    level: must
+    applies: has-images
+    check: the job that starts the built image and checks that it answers (Docker smoke test) is a required status check in the ruleset of the default branch.
+    how: "find the smoke test job in .github/workflows and compare its name with the `required_status_checks` contexts from `gh api repos/SG303/<repo>/rules/branches/<default>`"
+  - id: ruleset-release-tags
+    level: must
+    applies: has-releases
+    check: an active tag ruleset covers all version tags (`refs/tags/v*`; all tags if the repo uses tags without `v`), blocks updates, deletion and force pushes, and has an empty bypass list.
+    how: "`gh api repos/SG303/<repo>/rulesets --jq '.[] | select(.target == \"tag\")'`, then `gh api repos/SG303/<repo>/rulesets/<id>` for conditions, rules and bypass list"
+  - id: immutable-releases
+    level: must
+    applies: has-releases
+    check: immutable releases are enabled (applies to releases published after it was turned on; older releases do not count as a finding).
+    how: "`gh api repos/SG303/<repo>/immutable-releases --jq .enabled`"
   - id: secret-scanning
     level: must
     applies: public

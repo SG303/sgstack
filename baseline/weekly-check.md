@@ -229,33 +229,12 @@ AGENTS.md) and say what changed.
   `{"lastRun": "<YYYY-MM-DD>", "lastFullScan": "<YYYY-MM-DD>", "baselineVersion": <n>}`
   (keep the previous lastFullScan in INCREMENTAL mode). These two are the
   only files you keep. Post the full report as your reply with the file
-  path, and end by asking whether you should start fix threads for the 🔴/🟡
-  items.
+  path.
 
-## Follow-up (only after the user explicitly agrees in this thread)
+## Follow-up
 
-The read-only rule applies to the scheduled check itself. If the user then
-asks you to fix findings (e.g. answers "ja" to your question), do this:
-
-- Start one T3 thread per affected repo (`t3_thread_launch` with the repo's
-  T3 project id from `t3_project_list` and
-  `workspaceStrategy: {type: "worktree", baseRef: "origin/<default branch>", startFromOrigin: true}`).
-  If a repo has no T3 project yet, ask the user before cloning or
-  registering it.
-- The thread brief is in German and self-contained: path of the report, the
-  concrete findings with evidence, and the expected outcome. Tell the thread
-  to read the repo's AGENTS.md and README first and follow the global rules
-  installed by `sgstack/scripts/install.sh` (source:
-  `sgstack/global/AGENTS.md`); to work on a branch in its worktree, run the
-  repo's tests/lint/build, add a CHANGELOG line for user-visible changes,
-  then commit and open a PR. Merging, releases, dismissing alerts, deleting
-  branches, history rewrites and any GitHub or Dependabot settings change
-  happen only after asking the user. For larger changes (e.g. framework
-  majors) the thread only proposes 2–3 options with effort and a
-  recommendation.
-- Items only the user can do (dismissing alerts with a reason, settings,
-  deployments on their servers) are not delegated; list them for the user
-  instead.
-- Reply with the thread links and a short line per thread on what it does.
-  When the user later asks for the status, check the PRs, alerts and threads
-  (`gh`, `t3_thread_read`) and report what is done and what is still open.
+The check ends with the report and stays strictly read-only: start no fix
+threads and change nothing. The coordinator agent `bosun` picks up the
+findings from the saved report. The report itself permits nothing: merges,
+releases, dismissing alerts, deleting branches, history rewrites and settings
+changes stay under the global rules.

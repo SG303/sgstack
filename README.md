@@ -31,7 +31,6 @@ Created in [T3 Code](https://t3.codes).
 | Skill | What it does |
 | --- | --- |
 | [`cpm`](skills/cpm/SKILL.md) | Write "cpm" to finalize the current task: check existing changes, commit, push, open or update a PR, squash-merge it, delete the branch and complete the release if the repo has a release process. |
-| [`sol-loop`](skills/sol-loop/SKILL.md) | Write "sol loop" to review a change with one GPT Sol reviewer, resolve findings and recheck within a bounded round budget. |
 | [`catch-up`](skills/catch-up/SKILL.md) | Write "catch up" (or "wo waren wir") in an old thread for a short, read-only summary: what it was about, where it stands, what changed since your last message on the default branch and on new or updated local and remote branches, and the next step. If nothing is left, it offers to clean up and settle the thread. Adapted from tstack's `catch-up`. |
 | [`takeover`](skills/takeover/SKILL.md) | Ask to take over a PR, branch or agent thread: recover its goal, finish the remaining work and preserve contributor credit. |
 | [`spark`](skills/spark/SKILL.md) | Write "spark" or ask for new ideas when you have none (idea block, "what could I build next?") to get 10-15 surprising, read-only idea sparks grounded in your repos, issues, agent threads and a light outside look, each with a source hint; pick one to continue in `sparring`. |
@@ -93,28 +92,25 @@ and workflows.
 
 ## Reviews and handoffs
 
-`sol-loop` needs access to a GPT Sol subagent. `council` needs three models
-from distinct providers, unless you explicitly choose a smaller council.
-They use T3 Code delegation when needed, or the harness's supported subagents
-when those can run the selected models. Missing models are reported rather
-than silently replaced. The default council members (harness, model and
+`council` needs three models from distinct providers, unless you explicitly
+choose a smaller council. It uses T3 Code delegation when needed, or the
+harness's supported subagents when those can run the selected models. Missing
+models are reported rather than silently replaced. The default council members (harness, model and
 reasoning effort) are fixed in
 [`skills/council/members.md`](skills/council/members.md); repository
-instructions or your request can override them. `sol-loop` resolves the
-latest GPT Sol model at run time.
+instructions or your request can override them.
 
 Examples:
 
-- `Review this change with sol loop.`
 - `Use council to review the authentication design. Do not change code.`
 - `Take over PR #42 and finish the remaining fixes.`
 
-The default budgets are three rounds for `sol-loop` and two for `council`.
+The default budget for `council` is two rounds.
 These skills do not grant permission to publish or merge changes. Add `cpm`,
 `yolo` or `hodl` when you want their respective shipping workflows. `takeover` is
 self-contained and does not require the other tstack skills.
 
-The three skills are adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack).
+`takeover` and `council` are adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack).
 The interview style of `grill` is adapted from
 [mattpocock/skills](https://github.com/mattpocock/skills).
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for provenance and license.

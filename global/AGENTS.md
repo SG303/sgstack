@@ -91,8 +91,8 @@ Repo rules win on project specifics, never on the Git and security rules below.
 - Headless Ubuntu server in my home network, reached from my other devices over the LAN
   and Tailscale; timezone Europe/Zurich. Available: git, gh (logged in as SG303), rg, fd,
   fzf, bat, jq, tree, sqlite3, shellcheck, shfmt, uv, pipx, node 26, python 3, gcc/make,
-  docker + compose, tmux. Not installed: go, rust, java, cmake, pnpm, yarn, yq; ask before
-  installing language toolchains.
+  docker + compose, tmux, JDK 21, Android SDK. Not installed: go, rust, cmake, pnpm, yarn,
+  yq; ask before installing language toolchains.
 - Python: `uv` for projects, `pipx` for CLI tools, never a system-wide `pip install`.
 - I never use `localhost`: bind dev and test instances to all interfaces and hand over the
   LAN IP (`eth0`) and the Tailscale IP (`tailscale ip -4`).

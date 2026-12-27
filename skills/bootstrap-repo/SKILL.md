@@ -58,9 +58,9 @@ compose files, and CI workflows. Detect:
 - Git state (uninitialized directory vs. existing repo, current branch, remotes,
   tracked files).
 - Applicable scopes from `baseline.yml` (`public` or target `public`,
-  `has-deps`, `has-workflows`, `has-ci`, `has-releases`, `web-app`) and
-  ecosystems (`uv`, `npm`, `docker`, `docker-compose`, `github-actions`, Shell,
-  PowerShell, Nix).
+  `has-deps`, `has-workflows`, `has-ci`, `has-releases`, `has-images`, `web-app`)
+  and ecosystems (`uv`, `npm`, `gradle`, `docker`, `docker-compose`,
+  `github-actions`, Shell, PowerShell, Nix).
 - Drift against `baseline.yml` and `tools.md` (missing/outdated files,
   existing Renovate configs, unpinned actions or `:latest` images, non-canon
   tools).
@@ -203,7 +203,12 @@ report file into the target repository):
    - Remote repository creation and/or visibility switch to `public` (only after
      the secret/PII gate is green)
    - Default-branch ruleset / branch protection (PR required, required CI check
-     names, block force pushes and deletion, empty bypass list)
+     names, block force pushes and deletion, empty bypass list); for `has-images`
+     repos the required checks include the Docker smoke test
+   - Release tag ruleset (`has-releases` GitHub repos: target `refs/tags/v*`, or
+     all tags if the repo uses tags without `v`; block updates, deletion and force
+     pushes, empty bypass list)
+   - Immutable releases (`has-releases` GitHub repos)
    - Secret scanning and push protection (public GitHub repos)
    - Dependabot alerts and security updates (`has-deps` GitHub repos)
    - Merge settings (squash merge only, allow auto-merge, delete head branches)

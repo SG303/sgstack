@@ -45,7 +45,12 @@ One PR per repo:
    because agents must not change protections on their own):
    - Ruleset on the default branch: require a pull request (0 approvals),
      require the CI checks, block force pushes and deletion, empty bypass
-     list. Private repos need GitHub Pro for this.
+     list. Private repos need GitHub Pro for this. In repos that publish
+     images, the Docker smoke test is one of the required checks.
+   - Ruleset on the version tags (repos with releases): target `refs/tags/v*`
+     (all tags if the repo uses tags without `v`), block updates, deletion and
+     force pushes, empty bypass list.
+   - Immutable releases (repos with releases).
    - Secret scanning and push protection (public repos).
    - Dependabot alerts and security updates.
    - Squash merge only, allow auto-merge, delete head branches.

@@ -5,7 +5,7 @@ Run each one in exactly the listed harness, model and reasoning effort.
 
 | Harness     | T3 provider instance | Model             | Reasoning option        |
 | ----------- | -------------------- | ----------------- | ----------------------- |
-| Claude Code | `claudeAgent`        | `claude-opus-5-5` | `effort: high`          |
+| Claude Code | `claudeAgent`        | `claude-opus-5-6` | `effort: high`          |
 | Codex       | `codex`              | `gpt-6.3-astra`   | `reasoningEffort: high` |
 | Antigravity | `antigravity`        | `gemini-4-neon`   | `thought_level: high`   |
 
