@@ -2,7 +2,7 @@
 
 ## t3dotgg/tstack
 
-The `sol-loop`, `takeover`, and `council` skills are adapted from
+The `takeover` and `council` skills are adapted from
 https://github.com/t3dotgg/tstack at commit
 `1085050f3baed1ac724caa4a8166145fb2ac88af`.
 The `hodl` skill adapts the idea of tstack's `full-stop` skill (ship mode that

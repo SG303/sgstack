@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `council` and `ui-review` now use Claude Opus 5.6 (`claude-opus-5-6`) instead of Opus 5.5; Claude juror scores in `ui-review` are not comparable with earlier runs.
+- The weekly repo health check no longer offers to start fix threads; it ends with the saved report, and the coordinator agent `bosun` picks up the findings.
+- `readframe` and `fitness-dash` now count as web apps in the baseline, so the health check expects CodeQL there.
+- The global rules now tell agents that JDK 21 and the Android SDK are installed on the dev host.
 - The weekly repo health check now lists merged runtime updates (dependencies and base images) that are in no release yet, with a "Patch-Release" action; an unreleased security fix marks the repo 🟡.
 - `baseline/tools.md` now says that CI releases a new version when it is merged to `main`, and fixes the image tags to `<version>` and `<major.minor>` (no `v`, no `latest`). Obsidian plugins keep tags without `v`.
 - The `ci-node.yml` and `ci-python.yml` templates now pin `actions/setup-node` to v7.2.0 and `astral-sh/setup-uv` to v10.4.2, and `baseline/baseline.yml` and `baseline/tools.md` now also list `life-hub` and `netdeck` under the `web-app` / CodeQL scope.
@@ -22,8 +26,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The global rule for UI test instances now asks agents to run them as harness-tracked background tasks instead of `&`/`nohup` in a one-off shell, keep them running until the owner finishes testing, and re-verify the URLs at handover, so test servers are no longer gone when the owner opens them.
 - `bootstrap-repo` now distinguishes CLI/API-capable forge settings (executable in one pass after explicit user approval) from truly manual steps outside the forge, and asks for the intended release mechanism (e.g. GitHub Release / GHCR workflow vs. `CHANGELOG.md` only) in its plan-first gate.
 
+### Removed
+
+- The `sol-loop` skill is gone; use `council` or `review` for reviews. Existing links to it in the harness skill directories have to be deleted by hand.
+
 ### Added
 
+- The baseline now protects releases: version tags cannot be moved or deleted, releases are immutable, and repos that publish images require the Docker smoke test before a merge. The weekly health check verifies this, and `bootstrap-repo` lists the settings.
+- Android is part of the tool canon: Kotlin with Gradle, Android Lint and JUnit, plus a `gradle` entry in the Dependabot template.
+- `baseline/tools.md` documents self-hosted Gitea as an option for private content, with its limits (no CI, Dependabot or rulesets). GitHub stays the default.
 - New workflow templates `release-image.yml` and `release-files.yml` publish a release when a new version is merged to `main`: container images on GHCR or files attached to the GitHub release, with the notes from `CHANGELOG.md`.
 - The global rules now contain a standing permission for the coordinator agent `bosun`: while its mandate is active, it may publish and deploy the routine work listed there without asking each time.
 - New `catch-up` skill brings you back into an old thread: a short, read-only summary of the goal, the current state, what changed since your last message (default branch, new or updated local and remote branches) and the next step. When the work is done, it offers to clean up and settle the thread (adapted from tstack's `catch-up`).

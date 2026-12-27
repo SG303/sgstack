@@ -1,6 +1,6 @@
 ---
 name: review
-description: Use when the user asks for a general review of a project, repository, codebase, diff, PR, or non-code artifact (such as docs, specs, or configs) covering bugs, security, best practices, requirements fit, improvements, and feature ideas. Always strictly read-only. Do not trigger when the user specifically requests sol-loop, council, or ui-review, or when only discussing or installing the skill.
+description: Use when the user asks for a general review of a project, repository, codebase, diff, PR, or non-code artifact (such as docs, specs, or configs) covering bugs, security, best practices, requirements fit, improvements, and feature ideas. Always strictly read-only. Do not trigger when the user specifically requests council or ui-review, or when only discussing or installing the skill.
 ---
 
 # Review
