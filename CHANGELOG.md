@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The weekly repo health check now lists merged runtime updates (dependencies and base images) that are in no release yet, with a "Patch-Release" action; an unreleased security fix marks the repo 🟡.
 - `baseline/tools.md` now says that CI releases a new version when it is merged to `main`, and fixes the image tags to `<version>` and `<major.minor>` (no `v`, no `latest`). Obsidian plugins keep tags without `v`.
 - The `ci-node.yml` and `ci-python.yml` templates now pin `actions/setup-node` to v7.2.0 and `astral-sh/setup-uv` to v10.4.2, and `baseline/baseline.yml` and `baseline/tools.md` now also list `life-hub` and `netdeck` under the `web-app` / CodeQL scope.
 - The README template now defines a shared header (logo, title, tagline, screenshot, AI notice, table of contents); the AI notice moved below the screenshot.
