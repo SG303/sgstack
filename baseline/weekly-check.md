@@ -139,6 +139,19 @@ which). Never report a check that did not run as ok.
    inactivity as needing action when combined with open issues/PRs, outdated
    deps, security alerts, EOL or failing CI; then suggest "maintain" or
    "archive".
+   - Unreleased runtime updates (repos with releases): compare the latest
+     release tag with the default branch (Dockerfiles, lockfile versions; not
+     the commit titles). Count only what ships: runtime dependencies including
+     transitive ones from the lockfile; packages listed as devDependencies
+     whose code or CSS lands in the build (e.g. svelte, adapter and
+     service-worker runtimes); base images of the shipped image, including
+     images it copies files from. Dev and test tools (compilers, bundlers,
+     linters), build-only stages, GitHub Actions and docs do not count.
+   - Security fix: an advisory (OSV, Dependabot alerts) that affects the
+     version in the release but not the one on the default branch.
+   - Report per repo, also 🟢 ones: release and date, packages (old → new),
+     advisory IDs or "no security fix", action "Patch-Release". Only report
+     it; never release from this check.
 7. **Open issues & PRs:** `gh issue list` / `gh pr list` (incl. Dependabot
    PRs), with age; flag items older than 30 days without activity.
 8. **Roadmap:** look for ROADMAP*, TODO*, docs/roadmap*, SPEC*, CHANGELOG
@@ -181,7 +194,8 @@ AGENTS.md) and say what changed.
   dev-only; open code scanning alerts that still need triage; major-version
   gaps; EOL only in dev tooling; stale issues/PRs; inactivity with open work;
   unmet `must` baseline checks; personal data only in commit metadata or
-  history.
+  history; a runtime security fix that is merged but not released.
+  Unreleased updates without a security fix do not raise the status.
 - 🟢 ok: nothing above; unmet `should` baseline checks alone keep a repo
   green but are listed.
 - The repo status is its worst finding. Do not raise a repo to 🔴 for
