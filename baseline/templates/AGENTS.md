@@ -17,8 +17,9 @@ personal data; English for everything in the repo; talk to me in German.
 
 ## Release
 
-<How a release is made, e.g. "`npm run release -- <major|minor|patch>`, CI
-tags and publishes" or "no releases".>
+<How a release is made, e.g. "`npm run release -- <major|minor|patch>` in the
+PR bumps the version and dates the CHANGELOG.md section; after the merge CI
+publishes, tags and creates the GitHub release" or "no releases".>
 
 ## Conventions
 

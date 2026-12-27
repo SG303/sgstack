@@ -34,7 +34,10 @@ One PR per repo:
    file, not a symlink: Claude Code skips imports that point outside the repo.
 2. Copy `templates/dependabot.yml` (only the ecosystems the repo uses),
    `templates/.editorconfig` and the matching workflows from
-   `templates/workflows/`.
+   `templates/workflows/`. Repos with releases also merge
+   `release-image.yml` (container images) or `release-files.yml` (wheel,
+   binaries, plugin files) into their `ci.yml`: merging a new version to
+   `main` then publishes it with its CHANGELOG.md section as release notes.
 3. Add the AI notice from `templates/README-notice.md` to README.md: the
    NOTE box (WARNING for experimental repos) at the end of the README header
    and the `## Status` section at the end.

@@ -18,10 +18,10 @@ Change this list through a PR to sgstack and bump the baseline version (see
 | Workflow security | zizmor | Same workflow as actionlint. |
 | Secret detection | GitHub secret scanning + push protection (public repos), gitleaks (local, private repos, history scans) | |
 | Code scanning | CodeQL | Only for web apps that run as a service (scio, batzen, life-hub, netdeck). Not for PHP, Nix, PowerShell or config repos. |
-| Versioning | Semantic Versioning, `vX.Y.Z` tags | Tags and GitHub releases come from CI or the repo's release script, never by hand. |
+| Versioning | Semantic Versioning, `vX.Y.Z` tags | CI creates the tag and the GitHub release when a new version is merged to `main`, never by hand. Templates: [`release-image.yml`](templates/workflows/release-image.yml), [`release-files.yml`](templates/workflows/release-files.yml). Exception: Obsidian plugins use tags without `v`, because Obsidian requires it. |
 | Changelog | Keep a Changelog (`CHANGELOG.md`), English | For repos with releases. |
 | License | MIT, unless I decide otherwise | Every public repo has a `LICENSE`. |
-| Containers | Dockerfile + `compose.yaml`, images on GHCR (`ghcr.io/sg303/<repo>`) | Base images pinned to a version tag, never `:latest`. |
+| Containers | Dockerfile + `compose.yaml`, images on GHCR (`ghcr.io/sg303/<repo>`) | Image tags `<version>` and `<major.minor>`, without `v`, no `latest`. Base images pinned to a version tag, never `:latest`. |
 | Editor settings | `.editorconfig` | |
 
 ## Per ecosystem
