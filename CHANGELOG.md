@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `baseline/app-standard.md`: the normal case for how web apps are built, look and run, with the design tokens in `baseline/templates/tokens.css`: one look in two shapes (everyday and tool), JetBrains Mono, chart colours, German and English, an own login with optional OIDC. A guardrail with fixed rules only for access and data. The global rules, the AGENTS.md template, `architect` and `bootstrap-repo` point to it, so new apps start from it without extra prompting. For apps, its look takes precedence over the frontend-design skill.
+- `global/AGENTS.md`: nine principles that apply to all work. They never override the Git, security and safeguard rules.
+
 ### Changed
 
 - `council` and `ui-review` now use Claude Opus 5.6 (`claude-opus-5-6`) instead of Opus 5.5; Claude juror scores in `ui-review` are not comparable with earlier runs.

@@ -7,9 +7,10 @@ workflows everywhere, whichever agent does the work.
 | --- | --- |
 | [`../global/AGENTS.md`](../global/AGENTS.md) | Global rules for every agent and repo. Installed for Claude Code, Codex, opencode and Antigravity by `scripts/install.sh`. |
 | [`tools.md`](tools.md) | Tool canon: one tool per job. |
+| [`app-standard.md`](app-standard.md) | How web apps are built, look and run: one default per topic. |
 | [`baseline.yml`](baseline.yml) | Checklist the weekly repo health check compares every repo against. |
 | [`weekly-check.md`](weekly-check.md) | Runbook of the weekly repo health check. |
-| [`templates/`](templates) | Files to copy into a repo: `AGENTS.md`, `CLAUDE.md`, `.editorconfig`, `dependabot.yml`, workflows and the README notice (`README-notice.md`). |
+| [`templates/`](templates) | Files to copy into a repo: `AGENTS.md`, `CLAUDE.md`, `.editorconfig`, `dependabot.yml`, workflows, the README notice (`README-notice.md`) and the design tokens for web apps (`tokens.css`). |
 
 ## Three layers
 
@@ -55,6 +56,15 @@ One PR per repo:
    - Dependabot alerts and security updates.
    - Squash merge only, allow auto-merge, delete head branches.
    - CodeQL default setup (web apps only).
+
+## Web apps
+
+[`app-standard.md`](app-standard.md) applies to new web apps from the first
+commit. Existing apps are aligned one topic at a time, each in its own PR and
+only when I ask for it; the weekly check does not report differences yet.
+It is a guardrail: agents may deviate with a short reason under "Deviations
+from baseline" in the app's AGENTS.md. Only the parts marked *(fixed)*, which
+protect access and data, need my OK first.
 
 ## Changing the baseline
 
