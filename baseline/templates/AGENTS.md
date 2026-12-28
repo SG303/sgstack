@@ -8,6 +8,11 @@ Follows the SG303 baseline v2 (`sgstack/global/AGENTS.md`,
 open a PR, merge only with green checks (squash); never commit secrets or
 personal data; English for everything in the repo; talk to me in German.
 
+<Web apps only, otherwise delete:>
+Stack, look and operation follow `sgstack/baseline/app-standard.md`; read it
+before UI, data or container work. It wins over the frontend-design skill.
+Accent colour: `<name>`.
+
 ## Commands
 
 - Setup: `<uv sync | npm ci>`
@@ -30,5 +35,5 @@ working rules belong in the global AGENTS.md.>
 ## Deviations from baseline
 
 <"none", or one line per check id from `sgstack/baseline/baseline.yml` /
-tool from `tools.md` with the reason, e.g.
+tool from `tools.md` / topic from `app-standard.md` with the reason, e.g.
 "- `codeql`: PHP is not supported by CodeQL.">

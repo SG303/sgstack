@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `baseline/app-standard.md`: one default per topic for how web apps are built, look and run, with the design tokens in `baseline/templates/tokens.css`. The global rules, the AGENTS.md template, `architect` and `bootstrap-repo` point to it, so new apps follow it without extra prompting. For apps, its look takes precedence over the frontend-design skill.
+
 ### Changed
 
 - `council` and `ui-review` now use Claude Opus 5.6 (`claude-opus-5-6`) instead of Opus 5.5; Claude juror scores in `ui-review` are not comparable with earlier runs.

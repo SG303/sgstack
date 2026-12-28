@@ -17,8 +17,9 @@ Read the SG303 tool canon live from `sgstack/baseline/tools.md` instead of
 working from memory or duplicating tool lists inside this skill:
 
 1. Resolve the real path of this skill file (`skills/architect/SKILL.md`) and
-   read `../../baseline/tools.md`.
-2. If the local `sgstack` checkout is unavailable, read `baseline/tools.md` from
+   read `../../baseline/tools.md`. For web apps also read
+   `../../baseline/app-standard.md`.
+2. If the local `sgstack` checkout is unavailable, read the same files from
    `SG303/sgstack` via `gh api`. If neither source can be read, state that
    honestly and avoid inventing canon rules.
 3. **Forge neutrality**: Detect the target repository's Git forge from its
@@ -54,11 +55,15 @@ training can decide with confidence.
    - Load the live SG303 tool canon (`baseline/tools.md`) and align ecosystem
      and tool choices with it; flag any proposed deviation explicitly with its
      reason.
+   - For a **web app**, start from `baseline/app-standard.md`. Topics it already
+     settles (stack, database, folders, login, look, operation) are not open
+     questions: name the default and discuss only what the requirements put in
+     doubt. For an existing app keep its stack.
 2. **Present 2–3 genuinely distinct architecture options**:
    - Always anchor **Option 1 on the simplest viable architecture** ("boring
      technology": single process/monolith before split services, SQLite or
      plain files before a separate database server, standard library before
-     extra frameworks).
+     extra frameworks). For a new web app this is the app standard.
    - Add 1–2 meaningfully different alternatives (not cosmetic tweaks) only
      where real requirements justify the trade-off.
    - Justify every additional moving part (extra container, database server,
@@ -93,7 +98,8 @@ helper layout, minor internal abstractions) open for implementation:
   existing data, configuration, and running deployments without data loss or
   surprise downtime.
 - **Tool-canon alignment & deviations**: confirmation of alignment with
-  `baseline/tools.md`, or explicit proposed deviations (to be recorded under
+  `baseline/tools.md` and, for web apps, `baseline/app-standard.md`, or
+  explicit proposed deviations (to be recorded under
   `## Deviations from baseline` in `AGENTS.md` during implementation).
 - **Risks, failure modes & deferred choices**: concrete "what could go wrong?"
   check covering failure modes, operational traps, and maintenance costs, plus

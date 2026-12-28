@@ -38,6 +38,11 @@ Change this list through a PR to sgstack and bump the baseline version (see
 ¹ No repo uses a formatter for Node today. If one is added, it is Prettier,
 introduced in a format-only PR.
 
+## Web apps
+
+[`app-standard.md`](app-standard.md) names the framework, database driver,
+typeface and icon set for web apps. These count as part of this canon.
+
 ## Runtimes
 
 - Node: current LTS. Python: newest version supported by all dependencies.

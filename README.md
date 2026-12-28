@@ -86,9 +86,11 @@ repo's own `AGENTS.md`, created from
 [`baseline/templates/AGENTS.md`](baseline/templates/AGENTS.md).
 
 [`baseline/`](baseline/README.md) defines what every repo looks like: one tool
-per job ([`tools.md`](baseline/tools.md)), a checklist for the weekly health
-check ([`baseline.yml`](baseline/baseline.yml)) and templates for Dependabot
-and workflows.
+per job ([`tools.md`](baseline/tools.md)), one
+[standard for web apps](baseline/app-standard.md) (architecture, design,
+operation), a checklist for the weekly health check
+([`baseline.yml`](baseline/baseline.yml)) and templates for Dependabot,
+workflows and design tokens.
 
 ## Reviews and handoffs
 

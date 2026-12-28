@@ -51,7 +51,10 @@ Repo rules win on project specifics, never on the Git and security rules below.
 - English for everything in the repo or on the Git forge: code, comments, identifiers, log
   messages, commits, PRs, issues, release notes, changelog.
 - Run `shellcheck` and `shfmt -d` on shell scripts you write or change.
-- Frontend work: use the frontend-design skill when your harness has it.
+- Web apps: read `baseline/app-standard.md` in sgstack (the repo this file is linked from, or
+  `SG303/sgstack`) first. New apps follow it; existing ones keep their stack and look until I ask.
+- Frontend work: use the frontend-design skill when your harness has it; for apps, the app
+  standard wins over the skill's own look.
 - Keep README.md and AGENTS.md accurate: update the setup, commands, paths and behavior
   they describe in the same PR. README.md keeps the AI notice from
   `sgstack/baseline/templates/README-notice.md`; add it to new repos.

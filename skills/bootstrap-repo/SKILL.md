@@ -16,8 +16,8 @@ working from memory or copying static templates into this skill:
 
 1. Resolve the real path of this skill file (`skills/bootstrap-repo/SKILL.md`)
    and read `../../baseline/baseline.yml`, `../../baseline/tools.md`,
-   `../../baseline/templates/`, and the pinned `gitleaks` Docker invocation in
-   `../../baseline/weekly-check.md`.
+   `../../baseline/app-standard.md` (web apps), `../../baseline/templates/`, and
+   the pinned `gitleaks` Docker invocation in `../../baseline/weekly-check.md`.
 2. If the local `sgstack` checkout is unavailable, read the same files from
    `SG303/sgstack` via `gh api`. If neither source can be read, stop and tell
    the user instead of guessing.
@@ -145,7 +145,12 @@ manifests, or container builds:
   `## Deviations from baseline`. If an existing `CLAUDE.md` holds project
   knowledge, move those project facts into `AGENTS.md`, drop general rules
   already covered by `global/AGENTS.md`, and leave `CLAUDE.md` as `@AGENTS.md`
-  (keeping only genuinely Claude-specific notes if any).
+  (keeping only genuinely Claude-specific notes if any). For a new web app keep
+  the template's reference to `baseline/app-standard.md` and suggest a free
+  accent colour. For an existing web app also add the reference, list its
+  differences from the standard in the report, and record only those the user
+  accepts under `## Deviations from baseline`; never rebuild the app. Drop the
+  reference in all other repos.
 - **`README.md`**: Preserve existing documentation. Add or align the verbatim
   AI notice box and `## Status` section from `baseline/templates/README-notice.md`
   in their required positions (drop the LICENSE sentence if there is no
