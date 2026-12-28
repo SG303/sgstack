@@ -4,6 +4,21 @@ Applies to every harness (Claude Code, Codex, opencode, Antigravity) and every r
 Source: `sgstack/global/AGENTS.md`, installed by `sgstack/scripts/install.sh`.
 Repo rules win on project specifics, never on the Git and security rules below.
 
+## Principles
+
+1. Simple is clever.
+2. Reuse what has proven itself; do not reinvent it.
+3. Guardrails, not walls: deviating is fine, with a reason.
+4. No shortcuts on security and data.
+5. Beauty is a must: what I do not like, I do not use. Beautiful means clear, not crowded.
+6. Build it for where it is used: phone, PC or both.
+7. My data is mine. Every app runs on its own.
+8. Done means proven, not claimed.
+9. A better way may replace an old decision.
+
+3 and 9 never apply to the rules on Git and GitHub, security and safeguards below, nor to
+rules marked as fixed. Those change only when I say so.
+
 ## How I work
 
 - Hobby developer without formal training. I build personal tools (network engineering,
@@ -52,7 +67,8 @@ Repo rules win on project specifics, never on the Git and security rules below.
   messages, commits, PRs, issues, release notes, changelog.
 - Run `shellcheck` and `shfmt -d` on shell scripts you write or change.
 - Web apps: read `baseline/app-standard.md` in sgstack (the repo this file is linked from, or
-  `SG303/sgstack`) first. New apps follow it; existing ones keep their stack and look until I ask.
+  `SG303/sgstack`) first. New apps start from it; existing ones keep their stack and look until
+  I ask.
 - Frontend work: use the frontend-design skill when your harness has it; for apps, the app
   standard wins over the skill's own look.
 - Keep README.md and AGENTS.md accurate: update the setup, commands, paths and behavior

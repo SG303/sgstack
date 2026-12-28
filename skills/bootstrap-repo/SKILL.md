@@ -146,8 +146,8 @@ manifests, or container builds:
   knowledge, move those project facts into `AGENTS.md`, drop general rules
   already covered by `global/AGENTS.md`, and leave `CLAUDE.md` as `@AGENTS.md`
   (keeping only genuinely Claude-specific notes if any). For a new web app keep
-  the template's reference to `baseline/app-standard.md` and suggest a free
-  accent colour. For an existing web app also add the reference, list its
+  the template's reference to `baseline/app-standard.md` and suggest a shape
+  (everyday or tool) and a free accent colour. For an existing web app also add the reference, list its
   differences from the standard in the report, and record only those the user
   accepts under `## Deviations from baseline`; never rebuild the app. Drop the
   reference in all other repos.

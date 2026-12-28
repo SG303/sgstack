@@ -10,8 +10,8 @@ personal data; English for everything in the repo; talk to me in German.
 
 <Web apps only, otherwise delete:>
 Stack, look and operation follow `sgstack/baseline/app-standard.md`; read it
-before UI, data or container work. It wins over the frontend-design skill.
-Accent colour: `<name>`.
+before UI, data, login or container work. It wins over the frontend-design
+skill. Shape: `<everyday | tool>`. Accent colour: `<name>`.
 
 ## Commands
 

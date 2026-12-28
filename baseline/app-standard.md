@@ -4,16 +4,25 @@ Defaults for how my web apps are built, how they look and how they run, so that
 a new app needs no extra prompting. They come from what works in the existing
 apps (batzen, fitness-dash, life-hub, netdeck, scio, readframe).
 
-- **New apps** follow every default below. Copy
+This is a guardrail, not a law. It describes the normal case.
+
+- **New apps** start from every default below. Copy
   [`templates/tokens.css`](templates/tokens.css) for the design.
 - **Existing apps** are aligned step by step, only when I ask for it. Keep
   their stack; do not rewrite an app to match this file.
-- **Exceptions** are fine with a reason and my OK: one line under "Deviations
-  from baseline" in the app's AGENTS.md, e.g.
-  `- app-standard, navigation: sidebar, because it is a desktop tool.`
+- **Deviating** is allowed with a short reason: one line under "Deviations from
+  baseline" in the app's AGENTS.md, e.g.
+  `- app-standard, database: files, because another tool reads them.`
+- **Fixed rules** are the sections marked *(fixed)*. They protect access and
+  data; an exception there needs my explicit OK first.
+- **A better way** may replace a default. Propose it as a change to this file,
+  so that all apps gain from it.
 - **frontend-design**: for apps this file wins. The skill (or any other design
   guidance) must not pick its own fonts, colours, radii or navigation. Use it
   for what this file leaves open: layout of a page, charts, wording, polish.
+
+New tools and dependencies still follow the global rules and
+[`tools.md`](tools.md).
 
 ## Architecture
 
@@ -36,11 +45,12 @@ apps (batzen, fitness-dash, life-hub, netdeck, scio, readframe).
 | `src/routes/` | `frontend/src/routes/` | Pages; thin, no business logic |
 | `src/lib/` | `frontend/src/lib/` | Domain logic as pure functions, unit tests next to it |
 | `src/lib/components/` | `frontend/src/lib/components/` | Shared components |
+| `src/lib/i18n/` | `frontend/src/lib/i18n/` | Texts in German and English |
 | `src/lib/server/` | `app/` | Config, database, migrations, backup, login, external services |
 | `e2e/` | `frontend/e2e/` | Playwright tests of the main flows |
 | `scripts/` | `scripts/` | Release helper, `docker-smoke.sh` |
 
-### Data and migrations
+### Data and migrations *(fixed)*
 
 - One file `$DATA_DIR/<app>.db`. On every connection: `journal_mode = WAL`,
   `foreign_keys = ON`, `busy_timeout = 5000`.
@@ -57,85 +67,127 @@ apps (batzen, fitness-dash, life-hub, netdeck, scio, readframe).
 - Environment variables, read and validated once at startup in `config.ts` or
   `config.py`; an invalid value stops the start with a clear message.
 - Same names in every app: `PORT`, `DATA_DIR`, `TZ` (default `Europe/Zurich`),
-  `BACKUP_DIR`, `BACKUP_KEEP`, `ALLOWED_HOSTS`.
+  `BACKUP_DIR`, `BACKUP_KEEP`, `APP_URL`.
 - `.env.example` lists every variable with a comment and generic values.
 - What I change while using the app is a setting in the UI, stored in the
   database. Secrets are never shown in full, logged or returned by the API.
 
-### Health, login and requests
+### Health
 
-- `GET /api/health` needs no login and answers
-  `{"status": "ok", "version": "1.2.3"}`, or 503 when the database does not
-  respond. It never contains data.
-- **No login by default.** These are single-user apps, reachable only from the
-  private network. Add a login when somebody else on that network must not see
-  or change the data. Then copy the approach of batzen (`auth.ts`): first start
-  creates the account, scrypt hash, server-side session, HttpOnly cookie.
-- Without a login the app answers only to loopback and the host names in
-  `ALLOWED_HOSTS`, which stops other websites from reaching it through DNS
-  rebinding.
-- Requests that change something need an `Origin` header whose host matches the
-  `Host` header. In SvelteKit this check replaces the built-in one, which
-  assumes HTTPS (see `hooks.server.ts` in batzen).
+`GET /api/health` needs no login and answers
+`{"status": "ok", "version": "1.2.3"}`, or 503 when the database does not
+respond. It never contains data.
+
+### Login and requests *(fixed)*
+
+- **Own login, always on.** Every app has a simple login of its own and works
+  without any other service. Copy the approach of batzen (`auth.ts`): the first
+  start creates the account, password hash with scrypt, random session token in
+  an HttpOnly cookie, sessions stored on the server, attempts slowed down, a
+  script to reset the password.
+- Everything needs a session except the login, the first setup (only while no
+  account exists), the health endpoint and static files.
+- **Machines** (API clients, MCP) use their own tokens, never a session or the
+  password. One token per client, with only the rights it needs, revocable,
+  stored as a hash or in the environment.
+- Requests from the browser that change something need an `Origin` header whose
+  host matches the `Host` header. In SvelteKit this check replaces the built-in
+  one, which assumes HTTPS (see `hooks.server.ts` in batzen).
 - Security headers in every app: a strict Content Security Policy (own origin
   only), `nosniff`, no framing. Fonts, icons and scripts are bundled; the
   browser contacts no other host.
+- An app that has no login as an accepted exception answers only to loopback and
+  the host names in `ALLOWED_HOSTS` (see life-hub), and its README says so.
+
+### Central sign-in (OIDC, optional) *(fixed)*
+
+Off by default. It adds a second way to sign in and never replaces the own
+login, so the app stays usable when the central service is down.
+
+- On only when `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` and
+  `APP_URL` are all set; when only some are set, the app does not start. The
+  redirect address is built from `APP_URL`, never from request headers.
+- Authorization code flow with PKCE, `state` and `nonce`, handled on the server.
+  A maintained, certified library does discovery and token validation; never
+  write that part yourself.
+- Linking: sign in with the own login once, then choose "connect" in the
+  settings. The app stores issuer and subject (`iss`, `sub`) with the account.
+  It never matches by e-mail or name and never creates accounts on its own.
+- After that the app issues its normal session. It asks only for the `openid`
+  scope and does not store tokens of the central service.
 
 ## Design
 
-The look is quiet: neutral grey surfaces, open lists with hairlines, one accent
-colour, one typeface. The content is what stands out. All values are in
-[`templates/tokens.css`](templates/tokens.css); components use the tokens and
-never raw colours.
+One family in two shapes, taken from the two apps I like best. Graphite
+surfaces, one monospace typeface, hairlines instead of boxes, colour only as a
+signal. Beautiful means clear, not crowded: when in doubt, leave it out. All
+values are in [`templates/tokens.css`](templates/tokens.css); components use the
+tokens and never raw colours.
+
+### Choosing the shape
+
+| | Everyday (like life-hub) | Tool (like netdeck) |
+| --- | --- | --- |
+| For | Short, frequent visits, mostly on the phone: tasks, reading, learning, logging | Sitting down to work with many entries, mostly on the PC: tables, editing, analysis |
+| PC | Same tab bar, centred at the bottom; two columns, e.g. what to do on the left, content on the right | Sidebar on the left, one inset surface, header, toolbar, grouped list, details panel on the right |
+| Density | Rows 52 px, text 15.5 px everywhere | Rows 36 px, text 13 px from 900 px width; the normal size on the phone |
+| Phone | Tab bar at the bottom, one column | The same: tab bar at the bottom, one column |
+
+Set the tool shape with `data-shape="tool"` on `<html>`. Name the shape in the
+app's AGENTS.md.
+
+### Values
 
 | Topic | Default |
 | --- | --- |
-| Typeface | Onest (`@fontsource-variable/onest`) for everything, with equal-width digits. Weights 400, 500 for labels, 600 for emphasis and headings. Clear in German dates and amounts, where Instrument Sans closes up `2.1.2027` |
+| Typeface | JetBrains Mono (`@fontsource-variable/jetbrains-mono`) for everything, ligatures off. Weights 400, 500 for names, 600 for headings and buttons. Amounts and dates line up on their own |
+| Longer text | At most 65 characters per line, line height 1.6, left aligned, short paragraphs. On a phone only about 40 characters fit; an app that is mainly for reading long texts may set them in another typeface, as a noted deviation |
 | Light and dark | Both, always. The system decides; the settings can pin one (`data-theme` on `<html>`, applied before the first paint) |
-| Accent | One per app, set as `--accent` from the tested pairs in the template; a new app takes a free one. For the main button, the active tab, focus and selection, not for decoration |
-| State colours | `--critical`, `--warn`, `--good`, always with a word or an icon |
-| Spacing | 4 px steps. Side gutter 20 px, from 640 px on 32 px |
-| Width | Page up to 64 rem, forms and running text up to 42 rem |
-| Shape | Fields 10 px, panels and sheets 14 px, buttons and chips fully round. Shadows only on overlays |
-| Icons | Lucide (`@lucide/svelte`), 20 px, stroke 1.75 |
+| Main button | `--fill`: near-black on light, near-white on dark, the same in every app |
+| Accent | One per app, set as `--accent` from the tested pairs in the template. Only for small signals: progress, selection, focus, links, something new |
+| State colours | `--critical`, `--warn`, `--good`, always with a word or a shape |
+| Shape | Everyday: 8 to 10 px, sheets 20 px. Tool: 6 px, inset surface 8 px. Shadows only on overlays |
+| Icons | Lucide (`@lucide/svelte`), stroke 1.75 |
 
 ### Building blocks
 
-- **Page title**: the one large text of a page. An overview opens with a
-  sentence that gives the answer ("Drei Vorräte laufen diese Woche ab."), other
-  pages with their name. No label above it.
-- **Buttons**: one main button per view (accent, filled), secondary ones with an
-  outline, delete as red text with an icon. The label says what happens
-  ("Artikel erfassen"), and the confirmation uses the same word.
-- **Lists**: rows on the page background, separated by hairlines, not one card
-  per entry. Name in 600, details below in `--ink-2`, the value on the right.
-  The whole row is the click target, at least 56 px high.
-- **Panels**: `--surface` without a border, for a form or details next to a
-  list. Never a panel inside a panel.
-- **Forms**: label above the field, one column, short related fields side by
-  side. An error appears below its field and says how to fix it; entries are
+- **Page title**: a short, plain name ("Start", "Posten"). No sentences and no
+  slogans as headings, no label above it. In the tool shape it sits small in the
+  header.
+- **Buttons**: one main button per view, the others with an outline, delete as
+  red text with an icon. The label says what happens ("Posten speichern"), and
+  the confirmation uses the same word.
+- **Lists**: rows from edge to edge, separated by hairlines, not one card per
+  entry. Name in 500, details below or beside it in `--soft`, the value on the
+  right. The whole row is the click target.
+- **Groups** (tool): a slightly raised header row with count and sum, can be
+  collapsed.
+- **Details and forms**: beside the list on the PC, their own page or a sheet
+  from the bottom on the phone. Label above the field, short related fields side
+  by side. An error appears below its field and says how to fix it; entries are
   kept.
-- **Overlays**: a sheet from the bottom on the phone, a centred dialog on the
-  PC, both as `<dialog>`.
+- **Figures**: a small label with the number below it, in one row with
+  hairlines. No tiles.
 - **Empty state**: what is missing, how it gets filled, and the button for it.
 - **Feedback**: a short toast after saving. Deleting offers undo; what cannot be
-  undone asks first.
+  undone asks first. Nothing moves on its own while I read.
 
 ### Navigation
 
-- Phone (below 768 px): fixed tab bar at the bottom with icon and word, at most
-  five entries; the fifth is "Mehr" when there are more.
-- PC (from 768 px): the same entries, same order, as text in a bar at the top.
-- Logo and app name on the left lead to the start page. Theme and settings are
-  icons on the right; the version is shown in the settings.
+- Tab bar: icon and word, at most five entries; the fifth is "Mehr" and holds
+  the rest and the settings.
+- Sidebar (tool, from 900 px): all entries with icon and word, settings and
+  version at the bottom.
+- Focused work such as studying or an open chat hides the navigation and has a
+  back button.
 - Every page and every open detail has its own URL; the back button works.
 
 ### Phone, PC and accessibility
 
-- Design for 412 px first, then widen. On the PC, use the width for a list with
-  its details next to it, not for longer lines. Nothing scrolls sideways from
-  320 px on.
-- Click targets are 44 px. Everything works by keyboard, with visible focus.
+- Build for where it is used, and check both: 412 px and a wide PC window.
+  Nothing scrolls sideways from 320 px on.
+- Click targets are 44 px on the phone. Compact controls in the tool shape are
+  at least 24 px. Everything works by keyboard, with visible focus.
 - WCAG 2.2 AA: 4.5:1 for text, 3:1 for field borders, zoom allowed,
   `prefers-reduced-motion` respected, a skip link, a label on every icon button.
 - Installable: web manifest, icons, `theme-color` for light and dark. Offline
@@ -143,16 +195,28 @@ never raw colours.
 
 ### Language
 
-German with Swiss spelling (`lang="de-CH"`, "ss", never "ß"), informal "du",
-Swiss formats through `Intl` (`1’240.50`, `2.1.2027`). Only one language, no
-translation layer. Code, docs and logs stay English (global rules).
+Every app speaks German and English from the start.
+
+- One file per language with the same keys: `src/lib/i18n/de.ts` and `en.ts`.
+  `en` has the type of `de`, so a missing text fails the type check. Texts with
+  values or plurals are small functions; no library.
+- The choice is a setting stored in a cookie; without one the browser language
+  decides, then German. The server renders in that language and sets `lang`.
+  Keep the language per request, never in a global variable on the server.
+- Formats come from `Intl` with `de-CH` and `en-CH`, so amounts look the same in
+  both. German uses Swiss spelling ("ss", never "ß") and "du".
+- URLs, codes in the API and stored values are English and do not change with
+  the language. The server sends codes, the UI turns them into text. What I
+  enter myself is never translated.
+- Check both languages at 412 px: German words are longer.
+- Code, docs and logs stay English (global rules).
 
 ## Operation
 
 | Topic | Default |
 | --- | --- |
 | Image | Multi-stage build, slim base image, runs as UID 1000, released to GHCR ([tool canon](tools.md)) |
-| Hardening | Read-only root file system with `/tmp` as tmpfs, all capabilities dropped, `no-new-privileges` |
+| Hardening *(fixed)* | Read-only root file system with `/tmp` as tmpfs, all capabilities dropped, `no-new-privileges` |
 | Data | Everything that must survive is in `/data`, on a named volume `<app>-data` |
 | Port | 3000 in the container (FastAPI: 8000); the host port comes from `.env` |
 | Healthcheck | In the Dockerfile, calls `/api/health` with the runtime itself, no `curl` |
@@ -180,7 +244,7 @@ volumes:
   app-data:
 ```
 
-### Backup
+### Backup *(fixed)*
 
 - The app backs up its own database every day with `VACUUM INTO` (Python:
   `Connection.backup`), checks the copy with `PRAGMA integrity_check` and keeps
@@ -199,5 +263,5 @@ volumes:
   decides about `Secure` cookies. An app that does need these headers accepts
   them only from the addresses in `TRUSTED_PROXIES` (see life-hub).
 - Test sign-in and saving both directly and behind an HTTPS proxy.
-- Restricting access to the private network happens at the proxy or firewall.
-  Without a login, README.md says so clearly.
+- The login does not make an app fit for the open internet. Access stays limited
+  to the private network, at the proxy or firewall.

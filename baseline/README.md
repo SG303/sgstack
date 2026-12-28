@@ -62,7 +62,9 @@ One PR per repo:
 [`app-standard.md`](app-standard.md) applies to new web apps from the first
 commit. Existing apps are aligned one topic at a time, each in its own PR and
 only when I ask for it; the weekly check does not report differences yet.
-Reasoned exceptions go under "Deviations from baseline" in the app's AGENTS.md.
+It is a guardrail: agents may deviate with a short reason under "Deviations
+from baseline" in the app's AGENTS.md. Only the parts marked *(fixed)*, which
+protect access and data, need my OK first.
 
 ## Changing the baseline
 

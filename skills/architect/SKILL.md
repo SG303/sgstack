@@ -56,9 +56,11 @@ training can decide with confidence.
      and tool choices with it; flag any proposed deviation explicitly with its
      reason.
    - For a **web app**, start from `baseline/app-standard.md`. Topics it already
-     settles (stack, database, folders, login, look, operation) are not open
-     questions: name the default and discuss only what the requirements put in
-     doubt. For an existing app keep its stack.
+     settles (stack, database, folders, login, look, languages, operation) are
+     not open questions: name the default and the fitting shape (everyday or
+     tool), and discuss only what the requirements put in doubt or a clearly
+     better way. Parts marked *(fixed)* change only with the user's explicit OK.
+     For an existing app keep its stack.
 2. **Present 2–3 genuinely distinct architecture options**:
    - Always anchor **Option 1 on the simplest viable architecture** ("boring
      technology": single process/monolith before split services, SQLite or
