@@ -9,7 +9,9 @@ This is a guardrail, not a law. It describes the normal case.
 - **New apps** start from every default below. Copy
   [`templates/tokens.css`](templates/tokens.css) for the design.
 - **Existing apps** are aligned step by step, only when I ask for it. Keep
-  their stack; do not rewrite an app to match this file.
+  their stack; do not rewrite an app to match this file. Before a visible change
+  is built, show me before and after pictures of that app and wait for my OK. No
+  function gets lost on the way.
 - **Deviating** is allowed with a short reason: one line under "Deviations from
   baseline" in the app's AGENTS.md, e.g.
   `- app-standard, database: files, because another tool reads them.`
@@ -129,9 +131,9 @@ tokens and never raw colours.
 | | Everyday (like life-hub) | Tool (like netdeck) |
 | --- | --- | --- |
 | For | Short, frequent visits, mostly on the phone: tasks, reading, learning, logging | Sitting down to work with many entries, mostly on the PC: tables, editing, analysis |
-| PC | Same tab bar, centred at the bottom; two columns, e.g. what to do on the left, content on the right | Sidebar on the left, one inset surface, header, toolbar, grouped list, details panel on the right |
+| PC | Sidebar and one inset surface; inside it a roomy page, often two columns, e.g. what to do on the left, content on the right | The same sidebar and surface; inside it a header, toolbar, grouped list and a details panel on the right |
 | Density | Rows 52 px, text 15.5 px everywhere | Rows 36 px, text 13 px from 900 px width; the normal size on the phone |
-| Phone | Tab bar at the bottom, one column | The same: tab bar at the bottom, one column |
+| Phone | Tab bar at the bottom, one column | The same |
 
 Set the tool shape with `data-shape="tool"` on `<html>`. Name the shape in the
 app's AGENTS.md.
@@ -141,45 +143,65 @@ app's AGENTS.md.
 | Topic | Default |
 | --- | --- |
 | Typeface | JetBrains Mono (`@fontsource-variable/jetbrains-mono`) for everything, ligatures off. Weights 400, 500 for names, 600 for headings and buttons. Amounts and dates line up on their own |
-| Longer text | At most 65 characters per line, line height 1.6, left aligned, short paragraphs. On a phone only about 40 characters fit; an app that is mainly for reading long texts may set them in another typeface, as a noted deviation |
+| Longer text | From about three sentences on: `--text-read`, `--tracking-read` and `--leading-read` (slightly smaller and tighter, line height 1.6), at most 65 characters per line, left aligned, short paragraphs |
 | Light and dark | Both, always. The system decides; the settings can pin one (`data-theme` on `<html>`, applied before the first paint) |
 | Main button | `--fill`: near-black on light, near-white on dark, the same in every app |
-| Accent | One per app, set as `--accent` from the tested pairs in the template. Only for small signals: progress, selection, focus, links, something new |
+| Accent | One per app, set as `--accent` from the tested pairs in the template. Only for small signals: logo, selection, progress, focus, the most important number, something new |
 | State colours | `--critical`, `--warn`, `--good`, always with a word or a shape |
 | Shape | Everyday: 8 to 10 px, sheets 20 px. Tool: 6 px, inset surface 8 px. Shadows only on overlays |
 | Icons | Lucide (`@lucide/svelte`), stroke 1.75 |
 
 ### Building blocks
 
-- **Page title**: a short, plain name ("Start", "Posten"). No sentences and no
-  slogans as headings, no label above it. In the tool shape it sits small in the
-  header.
-- **Buttons**: one main button per view, the others with an outline, delete as
-  red text with an icon. The label says what happens ("Posten speichern"), and
-  the confirmation uses the same word.
+- **Start page**: logo in the accent colour and app name at the top, also on the
+  phone, in place of a page title. Then exactly one number large, the one that
+  matters most ("600 frei", "18 fällig"); all other figures small below it. A
+  start page that is a list by nature (life-hub) needs no number.
+- **Page title**: a short, plain name ("Posten"). No sentences and no slogans as
+  headings, no label above it.
+- **Buttons**: one main button per view, also while a form is open; then saving
+  is the main button and the others step back. All other actions have an
+  outline; switched on, they show it like a selection. Delete is red text with
+  an icon and an outline. The label says what happens, and the confirmation uses
+  the same word.
+- **Selection**: the thick accent bar (3 px) means "selected" and nothing else:
+  under tabs and segments, above the tab bar entry, left of the sidebar entry
+  and the open row. It comes with a raised background or stronger text.
+- **Links**: thin underline in `--soft`, never the accent bar.
 - **Lists**: rows from edge to edge, separated by hairlines, not one card per
   entry. Name in 500, details below or beside it in `--soft`, the value on the
-  right. The whole row is the click target.
-- **Groups** (tool): a slightly raised header row with count and sum, can be
-  collapsed.
+  right. The whole row is the click target. A total stands above its list.
+- **Groups**: header row on `--surface-2`, clearly different from the rows in
+  both themes, with count and sum; can be collapsed.
 - **Details and forms**: beside the list on the PC, their own page or a sheet
-  from the bottom on the phone. Label above the field, short related fields side
-  by side. An error appears below its field and says how to fix it; entries are
-  kept.
-- **Figures**: a small label with the number below it, in one row with
-  hairlines. No tiles.
+  from the bottom on the phone. An edit page on the phone has no tab bar; saving
+  stays reachable at the bottom instead. Label above the field, short related
+  fields side by side. An error appears below its field and says how to fix it;
+  entries are kept.
 - **Empty state**: what is missing, how it gets filled, and the button for it.
 - **Feedback**: a short toast after saving. Deleting offers undo; what cannot be
   undone asks first. Nothing moves on its own while I read.
+- **Keys** (PC): frequent actions have a key, shown next to the button.
+
+### Charts
+
+- Colours `--chart-1` to `--chart-8` in this order. A category keeps its colour
+  everywhere and does not change it when sorting or filtering. More than eight:
+  group the rest as "Andere".
+- Colour is never the only information: label the largest parts directly on the
+  chart and show all values in a list or table.
+- 2 px gaps between areas, one axis, quiet grid lines, text in `--ink` or
+  `--soft`, never in the chart colour. State colours are not chart colours.
 
 ### Navigation
 
-- Tab bar: icon and word, at most five entries; the fifth is "Mehr" and holds
-  the rest and the settings.
-- Sidebar (tool, from 900 px): all entries with icon and word, settings and
-  version at the bottom.
+- Phone: tab bar with icon and word, at most five entries; the fifth is "Mehr"
+  and holds the rest and the settings. What is due must be reachable without
+  "Mehr".
+- PC (from 900 px): sidebar with logo, app name and all entries, settings and
+  version at the bottom. The same in both shapes.
 - Focused work such as studying or an open chat hides the navigation and has a
-  back button.
+  back button (Esc on the PC).
 - Every page and every open detail has its own URL; the back button works.
 
 ### Phone, PC and accessibility

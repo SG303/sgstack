@@ -2,9 +2,9 @@
  * SG303 design tokens (sgstack/baseline/templates/tokens.css).
  *
  * One family, two shapes: "everyday" (like life-hub) is the default, "tool"
- * (like netdeck) is set with data-shape="tool" on <html>. Copy this file to the
- * app as `tokens.css`, import it before all other styles, choose the shape and
- * set --accent. How to use the values: sgstack/baseline/app-standard.md.
+ * (like netdeck, compact on a PC) is set with data-shape="tool" on <html>. Copy
+ * this file to the app as `tokens.css`, import it before all other styles,
+ * choose the shape and set --accent. How to use the values: sgstack/baseline/app-standard.md.
  *
  * Every colour is light-dark(light, dark). The system decides, unless
  * data-theme="light" or "dark" on <html> pins one theme. Text colours reach
@@ -51,6 +51,17 @@
   --critical: light-dark(#ad2f2a, #f0857f);
   --good: light-dark(#1a7040, #5fc27f);
 
+  /* Chart series: use them in this order. Neighbours stay apart with red-green
+   * colour blindness in both themes; blue-yellow is weaker, so always add labels. */
+  --chart-1: light-dark(#3a64b5, #5b86d6);
+  --chart-2: light-dark(#c8507a, #d06a92);
+  --chart-3: light-dark(#b27a0c, #b8832a);
+  --chart-4: light-dark(#13917a, #2fa58c);
+  --chart-5: light-dark(#7a5ccb, #9580e0);
+  --chart-6: light-dark(#6e8a1e, #86a23a);
+  --chart-7: light-dark(#2f8db8, #3c93bc);
+  --chart-8: light-dark(#d8692f, #d06f3a);
+
   /* Type */
   --font: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
   --tracking-heading: -0.045em;
@@ -60,7 +71,13 @@
   --text-l: 1.0625rem;
   --text-h2: 1.25rem;
   --text-h1: 2.3125rem;
+  --text-figure: 3.5rem; /* the one big number of a start page */
   --leading: 1.45;
+
+  /* Longer text: slightly smaller and tighter, with more room between lines */
+  --text-read: 0.9375rem;
+  --tracking-read: -0.03em;
+  --leading-read: 1.6;
   --measure: 65ch;
 
   /* Space and shape */

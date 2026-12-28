@@ -6,7 +6,7 @@ Repo rules win on project specifics, never on the Git and security rules below.
 
 ## Principles
 
-1. Simple is clever.
+1. As simple as possible, as much as necessary.
 2. Reuse what has proven itself; do not reinvent it.
 3. Guardrails, not walls: deviating is fine, with a reason.
 4. No shortcuts on security and data.
