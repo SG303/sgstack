@@ -1,7 +1,7 @@
 /*
  * SG303 design tokens (sgstack/baseline/templates/tokens.css).
  *
- * One family, two shapes: "everyday" (like life-hub) is the default, "tool"
+ * One family, two shapes: "everyday" (life-hub, batzen) is the default, "tool"
  * (like netdeck, compact on a PC) is set with data-shape="tool" on <html>. Copy
  * this file to the app as `tokens.css`, import it before all other styles,
  * choose the shape and set --accent. How to use the values: sgstack/baseline/app-standard.md.
@@ -71,7 +71,7 @@
   --text-l: 1.0625rem;
   --text-h2: 1.25rem;
   --text-h1: 2.3125rem;
-  --text-figure: 3.5rem; /* the one big number of a start page */
+  --text-figure: 3.5rem; /* the one big number of a start page; larger in calm apps */
   --leading: 1.45;
 
   /* Longer text: slightly smaller and tighter, with more room between lines */

@@ -35,7 +35,7 @@ New tools and dependencies still follow the global rules and
 | Processes | One. A second container needs a reason that one process cannot meet | Fewer parts to update, back up and debug |
 | Styling | Plain CSS: `tokens.css` plus scoped Svelte styles. No Tailwind or component library in new apps | Four of six apps; the tokens already carry the look |
 | Database | SQLite through the built-in driver (`node:sqlite`, `sqlite3`) and plain SQL, no ORM | Three of five database apps; no native module to compile |
-| API | SvelteKit pages use `load` and form actions. JSON routes live under `/api/`; add them for a second client or for live updates, not up front | No API to maintain that nobody calls |
+| API | Always there: JSON routes under `/api/v1/`. Pages may use `load` and form actions; both call the same functions | My apps and agents can work together without a rebuild |
 
 `node:sqlite` is still a release candidate in Node 26. Keep all access to it in
 `db.ts`, so that it can be replaced in one place.
@@ -72,7 +72,8 @@ New tools and dependencies still follow the global rules and
   `BACKUP_DIR`, `BACKUP_KEEP`, `APP_URL`.
 - `.env.example` lists every variable with a comment and generic values.
 - What I change while using the app is a setting in the UI, stored in the
-  database. Secrets are never shown in full, logged or returned by the API.
+  database. Secrets are never shown in full, logged or returned by the API; only
+  a new API key is shown once.
 
 ### Health
 
@@ -80,26 +81,82 @@ New tools and dependencies still follow the global rules and
 `{"status": "ok", "version": "1.2.3"}`, or 503 when the database does not
 respond. It never contains data.
 
+### API
+
+- Described as OpenAPI, generated from the code. Tests check real answers
+  against it and fail when a route or its level is missing. Example:
+  `src/openapi` in life-hub; FastAPI brings it along.
+- Within `v1` fields are only added. Error codes are stable, messages are not.
+- An MCP server only where an agent benefits from it: a few well described tools
+  on the same functions, not a copy of the API.
+
 ### Login and requests *(fixed)*
 
 - **Own login, always on.** Every app has a simple login of its own and works
-  without any other service. Copy the approach of batzen (`auth.ts`): the first
-  start creates the account, password hash with scrypt, random session token in
-  an HttpOnly cookie, sessions stored on the server, attempts slowed down, a
-  script to reset the password.
-- Everything needs a session except the login, the first setup (only while no
-  account exists), the health endpoint and static files.
-- **Machines** (API clients, MCP) use their own tokens, never a session or the
-  password. One token per client, with only the rights it needs, revocable,
-  stored as a hash or in the environment.
+  without any central service. Pattern to copy: life-hub (`src/modules/auth`).
+- **People** always sign in with user name and password, also in a phone app;
+  nobody copies a key for that. The phone app opens the normal sign-in page and
+  then fetches a key tied to that session: both end together.
+- **First account**: only with a one-time code from a file on the server
+  (`DATA_DIR/setup-code`, mode 600, deleted afterwards). The log names the path,
+  never the code.
+- **Password**: hashed with scrypt. Attempts are counted before the check, per
+  address and per name; after five wrong ones there is a minute's pause. A
+  command on the server resets it.
+- **Session**: random token in an HttpOnly cookie, only its hash in the
+  database. It ends on the server after 90 days without use. The cookie is named
+  after the app (`<app>_session`), because all ports of a host share cookies.
+- **Races**: issuing a session and changing the password each happen in one
+  transaction that compares the stored hash again; it may have changed during
+  the check.
+- Everything needs a session or an API key, except the login, the first setup
+  (only while no account exists), the health endpoint and static files.
 - Requests from the browser that change something need an `Origin` header whose
   host matches the `Host` header. In SvelteKit this check replaces the built-in
-  one, which assumes HTTPS (see `hooks.server.ts` in batzen).
+  one, which assumes HTTPS (see `hooks.server.ts` in batzen). A request with an
+  API key may come without `Origin`, but a wrong one is refused.
 - Security headers in every app: a strict Content Security Policy (own origin
   only), `nosniff`, no framing. Fonts, icons and scripts are bundled; the
   browser contacts no other host.
-- An app that has no login as an accepted exception answers only to loopback and
-  the host names in `ALLOWED_HOSTS` (see life-hub), and its README says so.
+- **Accepted exceptions**: netdeck has no login, and the display page `/tv` of
+  readframe is open for viewing. An app without a login answers only to loopback
+  and the host names in `ALLOWED_HOSTS`, and its README says so.
+
+### API keys *(fixed)*
+
+- Programs use a key of their own, never a session or the password. It is
+  read-only unless the program has to write, can be revoked on its own with
+  immediate effect and is shown once; only its hash is stored.
+- Sent as `Authorization: Bearer`, never in the address. When a key comes along,
+  only the key counts, not the cookie. Wrong or revoked: 401; not enough rights:
+  403.
+- Every route declares its level (open, read, write). Without one it is closed
+  to keys. Account, password and keys are never reachable with a key.
+- **Keys of other apps** are created in the app that is read and stored in the
+  one that asks, readable because they have to be sent. They stay on the server
+  and are bound to the address they were entered for: a new address deletes the
+  key, and it follows no redirect to another host.
+- An MCP server has its own keys, valid only there, stored as a hash or in the
+  environment.
+
+### Adding login and keys to an existing app *(fixed)*
+
+1. Optional: account, sign-in and keys exist, the app stays open and says so.
+2. Every client uses its key; "last used" in the settings proves it.
+3. Required: merged only when I explicitly say so.
+
+### Tests for login and keys
+
+1. Without a session or key everything is closed except the open list.
+2. Setup works only with the code and only once, even with two attempts at the
+   same time.
+3. After five wrong attempts there is a pause, also for parallel requests.
+4. A wrong `Origin` is refused, and a missing one without a key.
+5. Changing or resetting the password ends the other sessions.
+6. A read key cannot write, revoking works at once, and no key reaches the
+   account or the keys.
+7. Sign-in and saving work directly over HTTP and behind an HTTPS proxy.
+8. An expired session loses no text I have typed.
 
 ### Central sign-in (OIDC, optional) *(fixed)*
 
@@ -121,22 +178,47 @@ login, so the app stays usable when the central service is down.
 ## Design
 
 One family in two shapes, taken from the two apps I like best. Graphite
-surfaces, one monospace typeface, hairlines instead of boxes, colour only as a
-signal. Beautiful means clear, not crowded: when in doubt, leave it out. All
-values are in [`templates/tokens.css`](templates/tokens.css); components use the
-tokens and never raw colours.
+surfaces, one monospace typeface, hairlines at most instead of boxes, colour
+only as a signal. Beautiful means clear, not crowded: when in doubt, leave it
+out. All values are in [`templates/tokens.css`](templates/tokens.css);
+components use the tokens and never raw colours.
 
 ### Choosing the shape
 
-| | Everyday (like life-hub) | Tool (like netdeck) |
+Decide by how often and what for I open the app, not by whether it has lists and
+amounts: batzen is full of both and still an everyday app.
+
+| | Everyday (like life-hub, batzen) | Tool (like netdeck) |
 | --- | --- | --- |
-| For | Short, frequent visits, mostly on the phone: tasks, reading, learning, logging | Sitting down to work with many entries, mostly on the PC: tables, editing, analysis |
+| For | Short, frequent visits, mostly on the phone: tasks, reading, learning, logging, seeing where I stand | Sitting down to work with many entries, mostly on the PC: tables, editing, analysis |
 | PC | Sidebar and one inset surface; inside it a roomy page, often two columns, e.g. what to do on the left, content on the right | The same sidebar and surface; inside it a header, toolbar, grouped list and a details panel on the right |
 | Density | Rows 52 px, text 15.5 px everywhere | Rows 36 px, text 13 px from 900 px width; the normal size on the phone |
 | Phone | Tab bar at the bottom, one column | The same |
 
 Set the tool shape with `data-shape="tool"` on `<html>`. Name the shape in the
-app's AGENTS.md.
+app's AGENTS.md, with "calm" where it applies.
+
+### Calm: everyday apps for an overview
+
+For apps I open to see where I stand, like batzen from 0.3.0 on. It is the
+everyday shape with less on the page; where it differs from the building blocks
+below, this section wins.
+
+- One column, also on the PC, without the inset surface. An open entry may stand
+  beside it.
+- Each page answers one question with one large number (up to 10rem on the start
+  page) or one sentence below the title. A figure appears once per page.
+- Space and type size separate: no grey group rows, no line per row, no frames.
+- Every other topic is one row with a short answer ("Gegenüber 2025: 91 mehr
+  frei") and opens in place with one tap. An open entry shows its value first;
+  details and history are such rows too.
+- What I need every day stays visible without a tap, and so does a problem: the
+  row says it.
+- Switches and secondary actions may be plain text without an outline; delete
+  stays red.
+- Guide value for the first screen, navigation included: at most 120 words, 30
+  numbers and 6 lines on the PC (1440 x 900), 90 words and 6 lines on the phone
+  (412 x 915).
 
 ### Values
 
@@ -166,7 +248,8 @@ app's AGENTS.md.
   the same word.
 - **Selection**: the thick accent bar (3 px) means "selected" and nothing else:
   under tabs and segments, above the tab bar entry, left of the sidebar entry
-  and the open row. It comes with a raised background or stronger text.
+  and the open row. It comes with a raised background or stronger text. A second
+  switch beside the first shows its choice by weight only.
 - **Links**: thin underline in `--soft`, never the accent bar.
 - **Lists**: rows from edge to edge, separated by hairlines, not one card per
   entry. Name in 500, details below or beside it in `--soft`, the value on the
@@ -202,7 +285,7 @@ app's AGENTS.md.
   version at the bottom. The same in both shapes.
 - Focused work such as studying or an open chat hides the navigation and has a
   back button (Esc on the PC).
-- Every page and every open detail has its own URL; the back button works.
+- Every page and every open entry has its own URL; the back button works.
 
 ### Phone, PC and accessibility
 
@@ -284,6 +367,5 @@ volumes:
   through, and the `Origin` header shows whether the browser uses HTTPS, which
   decides about `Secure` cookies. An app that does need these headers accepts
   them only from the addresses in `TRUSTED_PROXIES` (see life-hub).
-- Test sign-in and saving both directly and behind an HTTPS proxy.
 - The login does not make an app fit for the open internet. Access stays limited
   to the private network, at the proxy or firewall.
