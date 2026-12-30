@@ -58,8 +58,9 @@ New tools and dependencies still follow the global rules and
   `foreign_keys = ON`, `busy_timeout = 5000`.
 - Migrations are numbered, only go forward and run at startup, each in its own
   transaction, tracked in `PRAGMA user_version`. Never edit a released one.
-- Back up the database before pending migrations run. If that backup fails, the
-  app does not start.
+- Copy the database before the first start of a new version, always before
+  pending migrations run. If the copy before a migration fails, the app does not
+  start.
 - Points in time are UTC in ISO 8601, calendar days `YYYY-MM-DD`, money integers
   in the smallest unit.
 - Uploads and other files live in their own folder in `DATA_DIR`.
@@ -98,14 +99,19 @@ respond. It never contains data.
   nobody copies a key for that. The phone app opens the normal sign-in page and
   then fetches a key tied to that session: both end together.
 - **First account**: only with a one-time code from a file on the server
-  (`DATA_DIR/setup-code`, mode 600, deleted afterwards). The log names the path,
-  never the code.
+  (`DATA_DIR/setup-code`, mode 600, new on every start, deleted afterwards). The
+  log names the path, never the code.
 - **Password**: hashed with scrypt. Attempts are counted before the check, per
   address and per name; after five wrong ones there is a minute's pause. A
   command on the server resets it.
 - **Session**: random token in an HttpOnly cookie, only its hash in the
-  database. It ends on the server after 90 days without use. The cookie is named
-  after the app (`<app>_session`), because all ports of a host share cookies.
+  database. It ends on the server after 90 days without use; the cookie itself
+  lasts 400 days, the most browsers accept, so that only the server decides. It
+  is named after the app (`<app>_session`), because all ports of a host share
+  cookies.
+- **Expired session**: the sign-in opens over the page. What I typed stays on the
+  device and is sent exactly once after signing in. Requests in the background
+  never open the sign-in.
 - **Races**: issuing a session and changing the password each happen in one
   transaction that compares the stored hash again; it may have changed during
   the check.
@@ -126,12 +132,16 @@ respond. It never contains data.
 
 - Programs use a key of their own, never a session or the password. It is
   read-only unless the program has to write, can be revoked on its own with
-  immediate effect and is shown once; only its hash is stored.
-- Sent as `Authorization: Bearer`, never in the address. When a key comes along,
-  only the key counts, not the cookie. Wrong or revoked: 401; not enough rights:
-  403.
+  immediate effect and is shown once; only its hash is stored. The settings show
+  when it was last used. Offer levels only when a program really writes.
+- Sent as `Authorization: Bearer`, never in the address. Split the header instead
+  of using a regular expression, which a very long header can stall. When a key
+  comes along, only the key counts, not the cookie. Wrong or revoked: 401; not
+  enough rights: 403.
 - Every route declares its level (open, read, write). Without one it is closed
   to keys. Account, password and keys are never reachable with a key.
+- What a key must not see must not follow from what it sees either, e.g. as the
+  difference between two totals.
 - **Keys of other apps** are created in the app that is read and stored in the
   one that asks, readable because they have to be sent. They stay on the server
   and are bound to the address they were entered for: a new address deletes the
@@ -141,22 +151,28 @@ respond. It never contains data.
 
 ### Adding login and keys to an existing app *(fixed)*
 
-1. Optional: account, sign-in and keys exist, the app stays open and says so.
+1. Optional: first account and sign-in, then keys. The app stays open and says
+   so, but already refuses a wrong key; otherwise a client seems to work until
+   step 3.
 2. Every client uses its key; "last used" in the settings proves it.
 3. Required: merged only when I explicitly say so.
 
 ### Tests for login and keys
 
 1. Without a session or key everything is closed except the open list.
-2. Setup works only with the code and only once, even with two attempts at the
-   same time.
+2. Setup refuses a wrong code and works only once, even with two attempts at
+   the same time.
 3. After five wrong attempts there is a pause, also for parallel requests.
 4. A wrong `Origin` is refused, and a missing one without a key.
 5. Changing or resetting the password ends the other sessions.
-6. A read key cannot write, revoking works at once, and no key reaches the
-   account or the keys.
+6. A valid key reads what it may and cannot write without that right. A wrong or
+   revoked one gets 401, even next to a valid cookie. No key reaches a closed
+   address, the account or the keys.
 7. Sign-in and saving work directly over HTTP and behind an HTTPS proxy.
-8. An expired session loses no text I have typed.
+8. An expired session loses no text I have typed and saves it once, also when it
+   expires a second time on the same page.
+9. Account, sessions and keys survive an update and the way back (see
+   [Operation](#operation)).
 
 ### Central sign-in (OIDC, optional) *(fixed)*
 
@@ -245,7 +261,8 @@ below, this section wins.
   is the main button and the others step back. All other actions have an
   outline; switched on, they show it like a selection. Delete is red text with
   an icon and an outline. The label says what happens, and the confirmation uses
-  the same word.
+  the same word. A double click saves once; buttons meant to be pressed
+  repeatedly (move up, plus) are exempt.
 - **Selection**: the thick accent bar (3 px) means "selected" and nothing else:
   under tabs and segments, above the tab bar entry, left of the sidebar entry
   and the open row. It comes with a raised background or stronger text. A second
@@ -261,6 +278,9 @@ below, this section wins.
   stays reachable at the bottom instead. Label above the field, short related
   fields side by side. An error appears below its field and says how to fix it;
   entries are kept.
+- **Drafts**: longer text is kept on the device while I type, down to the last
+  character: an editor that reports changes with a delay is flushed before
+  saving, closing and leaving the page.
 - **Empty state**: what is missing, how it gets filled, and the button for it.
 - **Feedback**: a short toast after saving. Deleting offers undo; what cannot be
   undone asks first. Nothing moves on its own while I read.
@@ -291,6 +311,10 @@ below, this section wins.
 
 - Build for where it is used, and check both: 412 px and a wide PC window.
   Nothing scrolls sideways from 320 px on.
+- Test that at 320 px with long names without spaces, in pages, dialogs and
+  select lists. Measure against `documentElement.clientWidth`: `innerWidth` grows
+  with the content and hides the fault. A title does not break inside a word as
+  long as moving the button beside it to the next line is enough.
 - Click targets are 44 px on the phone. Compact controls in the tool shape are
   at least 24 px. Everything works by keyboard, with visible focus.
 - WCAG 2.2 AA: 4.5:1 for text, 3:1 for field borders, zoom allowed,
@@ -308,6 +332,8 @@ Every app speaks German and English from the start.
 - The choice is a setting stored in a cookie; without one the browser language
   decides, then German. The server renders in that language and sets `lang`.
   Keep the language per request, never in a global variable on the server.
+- Switching redraws the texts but does not rebuild the page, which would lose
+  what I typed. An app that has to reload asks first.
 - Formats come from `Intl` with `de-CH` and `en-CH`, so amounts look the same in
   both. German uses Swiss spelling ("ss", never "ß") and "du".
 - URLs, codes in the API and stored values are English and do not change with
@@ -348,6 +374,12 @@ services:
 volumes:
   app-data:
 ```
+
+- **Way back**: before a release, start the previous image once with the data of
+  the new version. If that does not work, the release notes say that going back
+  needs the copy from before the update.
+- **Existing installations**: the data folders must belong to UID 1000 before the
+  container switches to it; the README has the command.
 
 ### Backup *(fixed)*
 
