@@ -27,9 +27,15 @@ CLI or MCP tool when the repo does not use GitHub/`gh`.
    template. Describe the final changes and validation. If the task
    implements an issue, add `Closes #<number>`.
 6. Merge after required checks and reviews pass. Default to squash merge
-   and delete the branch, unless the repository specifies otherwise. If the
-   harness cannot wait for checks and the repo has auto-merge, enable it and
-   report the merge as pending.
+   and delete the branch, unless the repository specifies otherwise.
+   Before merging, check for ongoing user tests. Record the owner, tracked
+   instance, tested revision, checkout and cleanup trigger. If testing is
+   open, delete only the remote branch after merge. Avoid combined cleanup
+   (including `gh pr merge --delete-branch`) that can remove or switch the
+   local branch. Verify the tested revision and server again after merge.
+   If the harness cannot wait for checks and the repo has auto-merge,
+   enable it and report the merge as pending. Apply the same test protection
+   when the merge completes.
 7. Complete the release, if the repo expects one. Inspect the repo's release
    documentation, workflows and recent releases to determine its versioning
    and release process. Proceed only after the PR has merged.
@@ -47,7 +53,10 @@ CLI or MCP tool when the repo does not use GitHub/`gh`.
      release is expected but its version or procedure is unclear, stop and
      ask instead of guessing. If release automation fails, report it; do not
      bypass it with a manual release.
-8. Stop any temporary dev server or container started during this task.
+8. While user testing is open, leave its server, local branch and checkout
+   intact. Report who will clean up when the user finishes. Once testing
+   ends, have the owner stop only this task's temporary servers by verified
+   task ID, PID or container name and confirm shutdown before cleanup.
    Return to the default branch, update it and remove the local feature
    branch when this can be done without disturbing unrelated work. If you
    are in a linked git worktree where the default branch is already checked
