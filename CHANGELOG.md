@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `cpm` keeps the tested checkout and server available across a merge until the user finishes testing. The merged remote branch is still removed.
+
 - `council` and `ui-review` now use Claude Opus 5.6 (`claude-opus-5-6`) instead of Opus 5.5; Claude juror scores in `ui-review` are not comparable with earlier runs.
 - The weekly repo health check no longer offers to start fix threads; it ends with the saved report, and the coordinator agent `bosun` picks up the findings.
 - `readframe` and `fitness-dash` now count as web apps in the baseline, so the health check expects CodeQL there.

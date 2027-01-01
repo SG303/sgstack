@@ -30,7 +30,7 @@ Created in [T3 Code](https://t3.codes).
 
 | Skill | What it does |
 | --- | --- |
-| [`cpm`](skills/cpm/SKILL.md) | Write "cpm" to finalize the current task: check existing changes, commit, push, open or update a PR, squash-merge it, delete the branch and complete the release if the repo has a release process. |
+| [`cpm`](skills/cpm/SKILL.md) | Write "cpm" to finalize the current task: check existing changes, commit, push, open or update a PR, squash-merge it, delete the remote branch and complete the release if the repo has a release process. Keep the local checkout and test server until user testing ends. |
 | [`catch-up`](skills/catch-up/SKILL.md) | Write "catch up" (or "wo waren wir") in an old thread for a short, read-only summary: what it was about, where it stands, what changed since your last message on the default branch and on new or updated local and remote branches, and the next step. If nothing is left, it offers to clean up and settle the thread. Adapted from tstack's `catch-up`. |
 | [`takeover`](skills/takeover/SKILL.md) | Ask to take over a PR, branch or agent thread: recover its goal, finish the remaining work and preserve contributor credit. |
 | [`spark`](skills/spark/SKILL.md) | Write "spark" or ask for new ideas when you have none (idea block, "what could I build next?") to get 10-15 surprising, read-only idea sparks grounded in your repos, issues, agent threads and a light outside look, each with a source hint; pick one to continue in `sparring`. |
